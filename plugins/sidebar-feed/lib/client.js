@@ -448,14 +448,17 @@ window.__ModuleLoader__.load({
               disabled: adding,
               onClick: addWorkspace,
             }, h(IcFolderPlus)) : null),
-          optsOpen ? h("div", { className: "sbf-pop sbf-pop-opts" },
+          null),
+
+        optsOpen ? h("div", { className: "sbf-opts" },
+          h("div", { className: "sbf-opts-inner" },
             h("label", { className: "sbf-check" },
               h("input", {
                 type: "checkbox",
                 checked: showEmpty,
                 onChange: function (e) { setShowEmpty(e.target.checked); },
               }),
-              h("span", null, "Показывать пустые проекты"))) : null),
+              h("span", null, "Показывать пустые проекты")))) : null,
 
         searchOpen ? h("div", { className: "sbf-search" },
           h("input", {
@@ -696,14 +699,17 @@ window.__ModuleLoader__.load({
       ".sbf-empty-btn:hover{background:#fff}",
 
       ".sbf-pop{position:absolute;left:8px;right:8px;top:100%;z-index:30;max-height:56%;overflow-y:auto;padding:4px;background:#FBFAF6;border:1px solid rgba(25,25,24,.1);border-radius:10px;box-shadow:0 8px 24px rgba(25,25,24,.14)}",
-      ".sbf-pop-opts{top:100%;left:auto;right:8px;width:230px}",
+      ".sbf-pop-opts{top:100%;left:auto;right:8px;width:196px;box-sizing:border-box}",
       ".sbf-pop-label{padding:7px 8px 3px;font-size:10.5px;letter-spacing:.05em;font-weight:600;color:#8E8B82;text-transform:uppercase}",
       ".sbf-pop-item{display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;border:0;border-radius:6px;background:transparent;font-size:12.5px;color:#3C3A35;text-align:left;cursor:pointer}",
       ".sbf-pop-item:hover{background:rgba(25,25,24,.05)}",
       ".sbf-pop-item>svg{flex:none;opacity:.7}",
       ".sbf-pop-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".sbf-pop-count{flex:none;color:#A3A09A;font-size:11px;font-variant-numeric:tabular-nums}",
-      ".sbf-check{display:flex;align-items:center;gap:8px;padding:7px 8px;font-size:12.5px;color:#3C3A35;cursor:pointer}",
+      ".sbf-opts{flex:none;padding:2px 12px 4px}",
+      ".sbf-opts-inner{display:flex;align-items:center;border-radius:8px;background:rgba(25,25,24,.035)}",
+      ".sbf-check{display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;font-size:12.5px;color:#3C3A35;cursor:pointer;border-radius:6px}",
+      ".sbf-check:hover{background:rgba(25,25,24,.05)}",
       ".sbf-check input{accent-color:#D97757;margin:0}",
       ".sbf-veil{position:absolute;inset:0;z-index:25}",
 
