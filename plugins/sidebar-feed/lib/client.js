@@ -582,15 +582,15 @@ window.__ModuleLoader__.load({
       SC + " button[class*=\"newSession\"]{height:34px;margin:0 12px 10px;border-radius:8px;font-size:13px;font-weight:500}",
 
       /* Zone B — panels collapse into a compact 6-column grid */
-      SC + " nav[class*=\"panelList\"]{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:0 12px 10px;margin-bottom:2px;border-bottom:1px solid rgba(25,25,24,.07)}",
+      SC + " nav[class*=\"panelList\"]{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 10px;margin-bottom:2px;border-bottom:1px solid rgba(25,25,24,.07)}",
       SC + " nav[class*=\"panelList\"]>*{min-width:0}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{grid-column:span 2;order:10;border-inline:0}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{flex:0 0 auto;order:10;border-inline:0}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Доска\"])," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Board\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Канбан\"]){order:1;grid-column:span 3}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Канбан\"]){order:1;flex:1 1 calc(50% - 3px)}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Суперагент\"])," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super Agent\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super agent\"]){order:2;grid-column:span 3}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super agent\"]){order:2;flex:1 1 calc(50% - 3px)}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Задачи автоматизации\"])," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Автоматизация\"])," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Automation\"]){order:3}",
@@ -599,7 +599,7 @@ window.__ModuleLoader__.load({
       SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{order:5}",
 
       /* grid tiles — tall first row, compact second row */
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]{width:100%;min-height:26px;height:26px;padding:0 8px;border-inline:0;border-radius:7px;font-size:12px;color:#6B6860;background:transparent;gap:5px}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{width:auto;min-height:26px;height:26px;padding:0 9px;border-inline:0;border-radius:7px;font-size:12px;color:#6B6860;background:transparent;gap:5px}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Доска\"]) [class*=\"panelRow\"]," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Board\"]) [class*=\"panelRow\"]," +
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Суперагент\"]) [class*=\"panelRow\"]," +
@@ -708,7 +708,20 @@ window.__ModuleLoader__.load({
               name: "sidebar.workspaces",
               priority: SHADOW,
               inject: function () {
-                return { pickDirectory: pickDirectory };
+                var uiWorkspace = ctx.get("uiWorkspace");
+                var menus = ctx.get("contextMenus");
+                var workspaces = ctx.get("workspaces");
+                return {
+                  pickDirectory: pickDirectory,
+                  open: uiWorkspace ? function (id) { uiWorkspace.openSession(id); } : undefined,
+                  openSessionMenu: menus ? function (id, title, point, mode) {
+                    var target = menus.active && menus.active.getSnapshot ? menus.active.getSnapshot() : null;
+                    if (mode === "toggle" && target && target.kind === "session" && target.value.sessionId === id) menus.close();
+                    else menus.open({ kind: "session", value: { sessionId: id, displayTitle: title } }, point);
+                  } : undefined,
+                  startSession: uiWorkspace ? function (workspaceId) { uiWorkspace.startSession(workspaceId); } : undefined,
+                  createWorkspace: workspaces ? function (input) { return workspaces.create(input); } : undefined,
+                };
               },
             },
             SidebarFeed,
