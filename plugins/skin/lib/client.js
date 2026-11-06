@@ -213,7 +213,7 @@ window.__ModuleLoader__.load({
 				fetchSkins().then(function (data) {
 					if (!alive) return;
 					if (data === null) {
-						setError("读不到皮肤列表：宿主半边没有响应。");
+						setError("Не удалось прочитать список тем: хост не отвечает.");
 						return;
 					}
 					setError("");
@@ -242,7 +242,7 @@ window.__ModuleLoader__.load({
 						return;
 					}
 					setBusy("");
-					setError((result && result.error) || "切换失败。");
+					setError((result && result.error) || "Не удалось переключить тему.");
 				});
 			}
 
@@ -280,7 +280,7 @@ window.__ModuleLoader__.load({
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "皮肤"),
+					h("div", { className: "dcs-lbl" }, "Тема"),
 					skins.length > 0
 						? h(
 								"div",
@@ -301,11 +301,11 @@ window.__ModuleLoader__.load({
 									);
 								}),
 							)
-						: h("div", { className: "dcs-hint" }, "正在读取已安装的皮肤…"),
+						: h("div", { className: "dcs-hint" }, "Загрузка установленных тем…"),
 					h(
 						"div",
 						{ className: "dcs-hint" },
-						"读取 $DSH_HOME/skins/ 下的皮肤目录，切换后页面重新加载。",
+						"Чтение каталога /Users/ivannazarov/.dsh/skins/, перезагрузка страницы после переключения.",
 					),
 					error ? h("div", { className: "dcs-err" }, error) : null,
 				),
@@ -313,32 +313,32 @@ window.__ModuleLoader__.load({
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "名字"),
+					h("div", { className: "dcs-lbl" }, "Имя"),
 					h("input", {
 						className: "dcs-in",
 						type: "text",
 						value: name,
 						maxLength: 24,
-						placeholder: "留空则只显示问候语",
+						placeholder: "Оставьте пустым, чтобы показывать только приветствие",
 						onChange: function (e) { commitName(e.target.value); },
 					}),
 					h(
 						"div",
 						{ className: "dcs-hint" },
-						"只用于首页问候语和侧栏底部，存在这台浏览器里，不会上传到任何地方。",
+						"Используется только для приветствия и внизу сайдбара. Хранится локально в браузере.",
 					),
 				),
 
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "副标题"),
+					h("div", { className: "dcs-lbl" }, "Подзаголовок"),
 					h("input", {
 						className: "dcs-in",
 						type: "text",
 						value: sub,
 						maxLength: 32,
-						placeholder: "名字下面那行小字，可留空",
+						placeholder: "Строка под именем, необязательно",
 						onChange: function (e) { commitSub(e.target.value); },
 					}),
 				),
@@ -346,7 +346,7 @@ window.__ModuleLoader__.load({
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "头像"),
+					h("div", { className: "dcs-lbl" }, "Аватар"),
 					h(
 						"div",
 						{ className: "dcs-avrow" },
@@ -361,13 +361,13 @@ window.__ModuleLoader__.load({
 									className: "dcs-mini",
 									onClick: function () { if (fileRef.current) fileRef.current.click(); },
 								},
-								"选择图片",
+								"Выбрать изображение",
 							),
 							prefs.avatar
 								? h(
 										"button",
 										{ type: "button", className: "dcs-mini", onClick: function () { writePrefs({ avatar: "" }); } },
-										"移除",
+										"Удалить",
 									)
 								: null,
 							h("input", {
@@ -379,13 +379,13 @@ window.__ModuleLoader__.load({
 							}),
 						),
 					),
-					h("div", { className: "dcs-hint" }, "不选的话显示 Claude 星芒。图片以数据形式存在本地。"),
+					h("div", { className: "dcs-hint" }, "По умолчанию отображается искра Claude. Изображение хранится локально."),
 				),
 
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "侧栏底部那行"),
+					h("div", { className: "dcs-lbl" }, "Нижняя строка сайдбара"),
 					h(
 						"label",
 						{ className: "dcs-toggle" },
@@ -394,26 +394,26 @@ window.__ModuleLoader__.load({
 							checked: prefs.showProfile !== false,
 							onChange: function (e) { writePrefs({ showProfile: e.target.checked }); },
 						}),
-						h("span", null, "显示头像和名字"),
+						h("span", null, "Показывать аватар и имя"),
 					),
 					h(
 						"div",
 						{ className: "dcs-hint" },
-						"关掉后侧栏底部就不放这行了；名字和头像的数据还在，随时能开回来。",
+						"Скрывает нижнюю строку сайдбара. Данные имени и аватара сохраняются.",
 					),
 				),
 
 				h(
 					"div",
 					{ className: "dcs-row" },
-					h("div", { className: "dcs-lbl" }, "加载动画"),
+					h("div", { className: "dcs-lbl" }, "Анимация загрузки"),
 					h(
 						"div",
 						{ className: "dcs-choices" },
 						[
-							{ id: "spark", label: "星芒", hint: "Claude 的八种形态轮播" },
-							{ id: "crab", label: "螃蟹", hint: "敲键盘的像素蟹" },
-							{ id: "off", label: "默认", hint: "保持原样" },
+							{ id: "spark", label: "Искра", hint: "8 состояний Claude" },
+							{ id: "crab", label: "Краб", hint: "Печатающий пиксельный краб" },
+							{ id: "off", label: "По умолчанию", hint: "Оставить как есть" },
 						].map(function (opt) {
 							return h(
 								"label",
@@ -431,7 +431,7 @@ window.__ModuleLoader__.load({
 					h(
 						"div",
 						{ className: "dcs-hint" },
-						"“深度求索中”旁边那个会动的图标。星芒是 Claude 桌面版那八种形态轮流播放；“默认”保留原来的蓝色鲸尾。",
+						"Анимированная иконка статуса выполнения. Искра — 8 состояний из Claude; «По умолчанию» — оригинальный хвост кита.",
 					),
 				),
 			);
@@ -776,7 +776,7 @@ window.__ModuleLoader__.load({
 				"Read locally from Intl. Nothing was sent anywhere, and nothing " +
 				"was written outside this browser."));
 
-			var close = fpEl("button", "dcs-fp-btn", "知道了");
+			var close = fpEl("button", "dcs-fp-btn", "Понятно");
 			close.type = "button";
 			close.addEventListener("click", fpClose);
 			body.appendChild(close);

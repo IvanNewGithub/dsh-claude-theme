@@ -1976,50 +1976,50 @@ window.__ModuleLoader__.load({
 		/* Claude greets by time of day. */
 		function timeGreeting() {
 			var hh = new Date().getHours();
-			if (hh < 5) return "夜深了";
-			if (hh < 11) return "早上好";
-			if (hh < 13) return "中午好";
-			if (hh < 18) return "下午好";
-			return "晚上好";
+			if (hh < 5) return "Глубокая ночь";
+			if (hh < 11) return "Доброе утро";
+			if (hh < 13) return "Добрый день";
+			if (hh < 18) return "Добрый вечер";
+			return "Добрый вечер";
 		}
 
 		/* Index 0 is the time-of-day greeting and is always what a first-time
 		 * visitor sees; later loads walk the rest of the list. */
 		var GREETINGS = [
 			null,
-			"准备好了就开始吧",
-			"新的一页。写点什么？",
-			"今天想做点什么？",
-			"有什么想聊的？",
-			"从哪里开始呢？",
-			"慢慢来，不着急",
-			"今天有什么计划？",
-			"我在这儿呢",
-			"有什么想法吗？",
-			"开始吧",
-			"来聊聊？",
-			"说吧，我听着",
-			"有什么需要帮忙的？",
-			"今天感觉怎么样？",
-			"要不要一起做点什么？",
-			"想到什么了？",
-			"随时可以开始",
-			"我准备好了",
-			"你来决定",
-			"想从哪儿说起？",
-			"有什么新鲜事？",
-			"又是新的一天",
-			"等你开口呢",
+			"Готовы — начинаем",
+			"Чистая страница. Что напишем?",
+			"Чем займёмся сегодня?",
+			"О чём поговорим?",
+			"С чего начнём?",
+			"Не спешите",
+			"Какие планы на сегодня?",
+			"Я здесь",
+			"Есть идеи?",
+			"Начнём",
+			"Поболтаем?",
+			"Говорите, я слушаю",
+			"Чем помочь?",
+			"Как настроение сегодня?",
+			"Сделаем что-нибудь вместе?",
+			"Что пришло в голову?",
+			"Можно начинать в любой момент",
+			"Я готов",
+			"Решать вам",
+			"С чего начнём разговор?",
+			"Что нового?",
+			"И снова новый день",
+			"Жду вашего слова",
 		];
 
 		function greetingLine() {
 			var base = GREETINGS[currentStep() % GREETINGS.length];
 			if (base === null) base = timeGreeting();
 			var name = readPrefs().name;
-			return name ? base + "，" + name : base;
+			return name ? base + ", " + name : base;
 		}
 
-		var HEADLINES = ["探索未至之境", "Into the Unknown"];
+		var HEADLINES = ["В неизведанное", "Into the Unknown"];
 		var PRODUCT = "DeepSeek Harness";
 		var BRAND = "Claude";
 
@@ -2199,7 +2199,7 @@ window.__ModuleLoader__.load({
 
 		/** Milliseconds each phrase stays up. */
 		var LABEL_STEP_MS = 2500;
-		var LABEL_PHRASES = ["thinKing…", "正在思考"];
+		var LABEL_PHRASES = ["thinKing…", "Думаю"];
 
 		/* ------------------------------------------------------------------
 		 * The running icon: pick between the crab, Claude's Spark loops, and the
@@ -2428,32 +2428,32 @@ window.__ModuleLoader__.load({
 				h(
 					"div",
 					{ className: "dcb-row" },
-					h("div", { className: "dcb-lbl" }, "名字"),
+					h("div", { className: "dcb-lbl" }, "Имя"),
 					h("input", {
 						className: "dcb-in",
 						type: "text",
 						value: name,
 						maxLength: 24,
-						placeholder: "留空则只显示问候语",
+						placeholder: "Оставьте пустым, чтобы показывать только приветствие",
 						onChange: function (e) { commitName(e.target.value); },
 					}),
 					h(
 						"div",
 						{ className: "dcb-hint" },
-						"只用于首页问候语和侧栏底部，存在这台浏览器里，不会上传到任何地方。",
+						"Используется только для приветствия и внизу сайдбара. Хранится локально в браузере.",
 					),
 				),
 
 				h(
 					"div",
 					{ className: "dcb-row" },
-					h("div", { className: "dcb-lbl" }, "副标题"),
+					h("div", { className: "dcb-lbl" }, "Подзаголовок"),
 					h("input", {
 						className: "dcb-in",
 						type: "text",
 						value: sub,
 						maxLength: 32,
-						placeholder: "名字下面那行小字，可留空",
+						placeholder: "Строка под именем, необязательно",
 						onChange: function (e) { commitSub(e.target.value); },
 					}),
 				),
@@ -2461,7 +2461,7 @@ window.__ModuleLoader__.load({
 				h(
 					"div",
 					{ className: "dcb-row" },
-					h("div", { className: "dcb-lbl" }, "头像"),
+					h("div", { className: "dcb-lbl" }, "Аватар"),
 					h(
 						"div",
 						{ className: "dcb-avrow" },
@@ -2479,7 +2479,7 @@ window.__ModuleLoader__.load({
 										if (fileRef.current) fileRef.current.click();
 									},
 								},
-								"选择图片",
+								"Выбрать изображение",
 							),
 							prefs.avatar
 								? h(
@@ -2490,7 +2490,7 @@ window.__ModuleLoader__.load({
 											style: { width: "auto", cursor: "pointer" },
 											onClick: clearAvatar,
 										},
-										"移除",
+										"Удалить",
 									)
 								: null,
 							h("input", {
@@ -2502,13 +2502,13 @@ window.__ModuleLoader__.load({
 							}),
 						),
 					),
-					h("div", { className: "dcb-hint" }, "不选的话显示 Claude 星芒。图片以数据形式存在本地。"),
+					h("div", { className: "dcb-hint" }, "По умолчанию отображается искра Claude. Изображение хранится локально."),
 				),
 
 				h(
 					"div",
 					{ className: "dcb-row" },
-					h("div", { className: "dcb-lbl" }, "预览"),
+					h("div", { className: "dcb-lbl" }, "Предпросмотр"),
 					h(
 						"div",
 						{ className: "dcb-preview" },
@@ -2518,7 +2518,7 @@ window.__ModuleLoader__.load({
 					h(
 						"div",
 						{ className: "dcb-hint" },
-						"每次打开页面换一句，共 " + GREETINGS.length + " 句。",
+						"Фраза меняется при каждом открытии страницы, всего: " + GREETINGS.length + ".",
 					),
 				),
 			);
@@ -2647,7 +2647,7 @@ window.__ModuleLoader__.load({
 						ref: popRef,
 						className: "dcb-pop",
 						role: "dialog",
-						"aria-label": "修改名字和头像",
+						"aria-label": "Изменить имя и аватар",
 						style: pos === null
 							? { visibility: "hidden", left: 0, top: 0 }
 							: { left: pos.left + "px", top: pos.top + "px" },
@@ -2667,13 +2667,13 @@ window.__ModuleLoader__.load({
 									className: "dcb-mini",
 									onClick: function () { if (fileRef.current) fileRef.current.click(); },
 								},
-								"换头像",
+								"Сменить аватар",
 							),
 							prefs.avatar
 								? h(
 										"button",
 										{ type: "button", className: "dcb-mini", onClick: function () { writePrefs({ avatar: "" }); } },
-										"移除",
+										"Удалить",
 									)
 								: null,
 						),
@@ -2684,7 +2684,7 @@ window.__ModuleLoader__.load({
 						type: "text",
 						value: name,
 						maxLength: 24,
-						placeholder: "名字",
+						placeholder: "Имя",
 						/* Deliberately untrimmed while typing: trimming on every
 						 * keystroke eats the space the moment it is typed, so a
 						 * name typed with a pause after a space can never hold
@@ -2696,7 +2696,7 @@ window.__ModuleLoader__.load({
 						type: "text",
 						value: sub,
 						maxLength: 32,
-						placeholder: "副标题（可留空）",
+						placeholder: "Подзаголовок (необязательно)",
 						onChange: function (e) { setSub(e.target.value); writePrefs({ sub: e.target.value }); },
 					}),
 
@@ -2711,7 +2711,7 @@ window.__ModuleLoader__.load({
 							checked: prefs.showProfile !== false,
 							onChange: function (e) { writePrefs({ showProfile: e.target.checked }); },
 						}),
-						h("span", null, "显示侧栏底部那行"),
+						h("span", null, "Показывать нижнюю строку сайдбара"),
 					),
 
 					h("input", {
@@ -2725,7 +2725,7 @@ window.__ModuleLoader__.load({
 					h(
 						"div",
 						{ className: "dcb-pop-foot" },
-						h("button", { type: "button", className: "dcb-mini dcb-mini-go", onClick: close }, "完成"),
+						h("button", { type: "button", className: "dcb-mini dcb-mini-go", onClick: close }, "Готово"),
 					),
 				),
 				document.body,
@@ -2764,8 +2764,8 @@ window.__ModuleLoader__.load({
 					type: "button",
 					className: wide ? "dcb-foot" : "dcb-foot dcb-foot-rail",
 					title: wide
-						? "点击修改名字和头像"
-						: (prefs.name ? prefs.name + " · 点击修改" : "点击设置名字"),
+						? "Нажмите, чтобы изменить имя и аватар"
+						: (prefs.name ? prefs.name + " · Нажмите для изменения" : "Нажмите для настройки имени"),
 					onClick: function () { setOpen(!open); },
 				},
 				h(
@@ -2777,11 +2777,11 @@ window.__ModuleLoader__.load({
 					? h(
 							"span",
 							{ className: "dcb-foot-text" },
-							h("span", { className: "dcb-foot-name" }, prefs.name || "未命名"),
+							h("span", { className: "dcb-foot-name" }, prefs.name || "Без имени"),
 							/* The caption falls back to a prompt rather than
 							 * disappearing, so the stack keeps its height and
 							 * the row does not jump once a name is typed. */
-							h("span", { className: "dcb-foot-sub" }, prefs.sub || "点击设置"),
+							h("span", { className: "dcb-foot-sub" }, prefs.sub || "Нажмите для настройки"),
 						)
 					: null,
 				wide ? h("span", { className: "dcb-foot-chev" }, h(Chevron, { open: open })) : null,

@@ -371,6 +371,11 @@ export function apply(ctx) {
     // markup. The shipped sheets do not, and this refuses to guess if one
     // ever does.
     if (css === null || css.includes("</style")) return;
-    table.push({ kind: "style", text: css });
+    // Desktop shells collect injection rows without ever running the tapIndex
+    // transforms, so the html[data-dsh-skin] scope attribute only lands in the
+    // HTTP-served index. Rewriting the scope to `html` keeps every selector
+    // valid on both paths; only the active skin is injected either way.
+    const id = activeSkin();
+    table.push({ kind: "style", text: id ? css.replaceAll(`html[data-dsh-skin="${id}"]`, "html") : css });
   });
 }
