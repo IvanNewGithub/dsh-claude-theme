@@ -572,39 +572,55 @@ window.__ModuleLoader__.load({
     var SC = 'div[class*="sidebarCol"]:has([data-sidebar-scrollport])';
 
     var CSS = [
-      /* warm canvas, only while the sidebar column is expanded */
-      SC + "{--sbf-card-bg:#F4F1EA;background:#F4F1EA}",
-      SC + ">[class*=\"_root\"]{background:#F4F1EA}",
+      /* warm canvas, opaque — no macOS vibrancy bleed-through */
+      SC + "{--sbf-card-bg:#F4F1EA;background:#F4F1EA !important;backdrop-filter:none}",
+      SC + ">[class*=\"_root\"]{background:#F4F1EA !important}",
+      SC + " [class*=\"scrollRegion\"]," + SC + " [class*=\"scrollArea\"]," + SC + " [class*=\"regionArea\"]{background:transparent}",
 
       /* Zone A — brand row and new-session bar */
       SC + " [class*=\"logoRow\"]{height:40px;padding:0 12px 0 10px}",
       SC + " [class*=\"brandName\"]{font-size:16px;font-weight:600;letter-spacing:.02em}",
       SC + " button[class*=\"newSession\"]{height:34px;margin:0 12px 10px;border-radius:8px;font-size:13px;font-weight:500}",
 
-      /* Zone B — panels collapse into a compact 6-column grid */
-      SC + " nav[class*=\"panelList\"]{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 10px;margin-bottom:2px;border-bottom:1px solid rgba(25,25,24,.07)}",
+      /* Zone B — panels collapse into a deterministic 6-column grid */
+      SC + " nav[class*=\"panelList\"]{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 12px 10px;margin-bottom:2px;border-bottom:1px solid rgba(25,25,24,.07)}",
       SC + " nav[class*=\"panelList\"]>*{min-width:0}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{flex:0 0 auto;order:10;border-inline:0}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Доска\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Board\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Канбан\"]){order:1;flex:1 1 calc(50% - 3px)}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Суперагент\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super Agent\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super agent\"]){order:2;flex:1 1 calc(50% - 3px)}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Задачи автоматизации\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Автоматизация\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Automation\"]){order:3}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Плагины\"])," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Plugins\"]){order:4}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{order:5}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{border-inline:0;position:relative;min-width:0}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Board\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Канбан\"]){grid-row:1;grid-column:1/span 3}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Суперагент\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super Agent\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super agent\"]){grid-row:1;grid-column:4/span 3}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Автоматизация\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automations\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation\"]){grid-row:2;grid-column:1/span 3}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Плагины\"])," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugins\"]){grid-row:2;grid-column:4/span 2}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{grid-row:2;grid-column:6/span 1}",
+
+      /* shorten the automation tab label so it fits its track */
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"]) [class*=\"panelTitle\"]{font-size:0}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"]) [class*=\"panelTitle\"]::after{content:\"Автоматизации\";font-size:11.5px}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]) [class*=\"panelTitle\"]{font-size:0}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]) [class*=\"panelTitle\"]::after{content:\"Automations\";font-size:11.5px}",
 
       /* grid tiles — tall first row, compact second row */
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{width:auto;min-height:26px;height:26px;padding:0 9px;border-inline:0;border-radius:7px;font-size:12px;color:#6B6860;background:transparent;gap:5px}",
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Доска\"]) [class*=\"panelRow\"]," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Board\"]) [class*=\"panelRow\"]," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Суперагент\"]) [class*=\"panelRow\"]," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super Agent\"]) [class*=\"panelRow\"]," +
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has(>[class*=\"panelRow\"][aria-label=\"Super agent\"]) [class*=\"panelRow\"]{height:34px;min-height:34px;border-radius:8px;font-size:13px;font-weight:500;color:#3C3A35;background:rgba(25,25,24,.035);padding:0 10px}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{width:100%;min-width:0;min-height:26px;height:26px;padding:0 5px;border-inline:0;border-radius:7px;font-size:11.5px;color:#6B6860;background:transparent;gap:3px;justify-content:flex-start;overflow:hidden}",
+      SC + " nav[class*=\"panelList\"] [class*=\"panelTitle\"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      SC + " nav[class*=\"panelList\"] [class*=\"panelRow\"] svg{width:13px;height:13px;flex:none}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Board\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Суперагент\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super Agent\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super agent\"]) [class*=\"panelRow\"] svg{width:15px;height:15px}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"]) [class*=\"panelRow\"]," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Board\"]) [class*=\"panelRow\"]," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Суперагент\"]) [class*=\"panelRow\"]," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super Agent\"]) [class*=\"panelRow\"]," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super agent\"]) [class*=\"panelRow\"]{height:34px;min-height:34px;border-radius:8px;font-size:13px;font-weight:500;color:#3C3A35;background:rgba(25,25,24,.035);padding:0 10px}",
       SC + " nav[class*=\"panelList\"] [class*=\"panelRow\"]:hover{background:rgba(25,25,24,.08);color:#191918}",
       SC + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelRow\"]," +
       SC + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"]{background:transparent}",
