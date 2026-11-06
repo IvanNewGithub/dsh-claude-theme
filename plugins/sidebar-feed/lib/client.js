@@ -573,9 +573,9 @@ window.__ModuleLoader__.load({
 
     var CSS = [
       /* warm canvas, opaque — no macOS vibrancy bleed-through */
-      SC + "{--sbf-card-bg:#F4F1EA;background:#F4F1EA !important;backdrop-filter:none}",
-      SC + ">[class*=\"_root\"]{background:#F4F1EA !important}",
-      SC + " [class*=\"scrollRegion\"]," + SC + " [class*=\"scrollArea\"]," + SC + " [class*=\"regionArea\"]{background:transparent}",
+      SC + "{--sbf-card-bg:#F4F1EA;background:#F4F1EA !important;background-color:#F4F1EA !important;opacity:1 !important;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none}",
+      SC + ">[class*=\"_root\"]{background:#F4F1EA !important;backdrop-filter:none;-webkit-backdrop-filter:none}",
+      SC + " [class*=\"scrollRegion\"]," + SC + " [class*=\"scrollArea\"]," + SC + " [class*=\"regionArea\"]," + SC + " [class*=\"topStrip\"]," + SC + " [class*=\"logoRow\"]," + SC + " [class*=\"footer\"]{background:#F4F1EA;backdrop-filter:none;-webkit-backdrop-filter:none}",
 
       /* Zone A — brand row and new-session bar */
       SC + " [class*=\"logoRow\"]{height:40px;padding:0 12px 0 10px}",
@@ -607,8 +607,11 @@ window.__ModuleLoader__.load({
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]) [class*=\"panelTitle\"]{font-size:0}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]) [class*=\"panelTitle\"]::after{content:\"Automations\";font-size:11.5px}",
 
-      /* grid tiles — tall first row, compact second row */
-      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{width:100%;min-width:0;min-height:26px;height:26px;padding:0 5px;border-inline:0;border-radius:7px;font-size:11.5px;color:#6B6860;background:transparent;gap:3px;justify-content:flex-start;overflow:hidden}",
+      /* grid tiles — tall first row, uniform 28px chips on the second */
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]," + SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{width:100%;min-width:0;min-height:28px;height:28px;padding:0 8px;border-inline:0;border-radius:8px;font-size:12px;color:#57544D;background:rgba(25,25,24,.035);gap:4px;justify-content:flex-start;overflow:hidden}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{display:inline-flex;align-items:center;justify-content:center;padding:0}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]{width:100%;height:28px;min-height:28px;border-radius:8px;background:rgba(25,25,24,.035);color:#57544D;justify-content:center;padding:0;gap:4px}",
+      SC + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelTitle\"]{display:none}",
       SC + " nav[class*=\"panelList\"] [class*=\"panelTitle\"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       SC + " nav[class*=\"panelList\"] [class*=\"panelRow\"] svg{width:13px;height:13px;flex:none}",
       SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"]) [class*=\"panelRow\"] svg," +
@@ -625,7 +628,16 @@ window.__ModuleLoader__.load({
       SC + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelRow\"]," +
       SC + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"]{background:transparent}",
       SC + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelRow\"]{background:#E6E2D8;color:#191918}",
-      SC + " nav[class*=\"panelList\"] [class*=\"panelUnpin\"]{width:16px;height:16px;top:3px;right:3px}",
+      /* pins overlay chip labels on hover — the «Ещё» menu still offers unpin */
+      SC + " nav[class*=\"panelList\"] [class*=\"panelUnpin\"]{display:none}",
+      /* compact row-2 chips are text-only; icons kept on the tiles and «Ещё» */
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Автоматизация\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automations\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Плагины\"]) [class*=\"panelRow\"] svg," +
+      SC + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugins\"]) [class*=\"panelRow\"] svg{display:none}",
 
       /* Zone C — the feed itself (component classes, global prefix) */
       ".sbf-root{position:relative;flex:none;max-height:100cqh;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;color:#191918}",
