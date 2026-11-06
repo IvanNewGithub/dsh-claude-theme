@@ -129,10 +129,16 @@ window.__ModuleLoader__.load({
         h("path", { key: 1, d: "M6 2.5H3.5V5M10 2.5h2.5V5M6 13.5H3.5V11M10 13.5h2.5V11" }),
       ] });
     }
+    function IcEdit() {
+      return svg({ c: [
+        h("path", { key: 1, d: "M9.2 3.4 12.6 6.8 5.8 13.6l-3.9.5.5-3.9z" }),
+        h("path", { key: 2, d: "M8.4 4.2l3.4 3.4" }),
+      ] });
+    }
 
     /* ------------------------------------------------------------ model */
 
-    function buildModel(wsSnap, list, statusMap, now) {
+    function buildModel(wsSnap, list, statusMap, now, descriptions) {
       var items = (wsSnap && wsSnap.items) || [];
       var archived = {};
       ((wsSnap && wsSnap.archivedSessionIds) || []).forEach(function (id) { archived[id] = true; });
@@ -206,7 +212,16 @@ window.__ModuleLoader__.load({
 
       function projectOf(w) {
         var a = act[w.workspaceId] || { last: Date.parse(w.updatedAt || "") || 0, running: false, count: 0 };
-        return { id: w.workspaceId, title: w.title, path: w.path, last: a.last, running: a.running, count: a.count };
+        var sidecar = descriptions && descriptions[w.workspaceId];
+        return {
+          id: w.workspaceId,
+          title: w.title,
+          path: w.path,
+          description: w.description || (sidecar && sidecar.description) || "",
+          last: a.last,
+          running: a.running,
+          count: a.count,
+        };
       }
       var projects = core.map(projectOf);
       projects.sort(function (x, y) { return y.last - x.last; });
@@ -224,6 +239,7 @@ window.__ModuleLoader__.load({
         className: cls("sbf-pill", props.active && "sbf-pill-on"),
         title: props.hint || props.children,
         onClick: props.onClick,
+        onContextMenu: props.onContextMenu,
       },
         props.dot ? h("span", { className: "sbf-pill-dot" }) : null,
         h("span", null, props.children),
@@ -314,6 +330,10 @@ window.__ModuleLoader__.load({
       var adding = addState[0], setAdding = addState[1];
       var noteState = useState(null);
       var notice = noteState[0], setNotice = noteState[1];
+      var descState = useState({});
+      var descriptions = descState[0], setDescriptions = descState[1];
+      var editorState = useState(null);
+      var descEditor = editorState[0], setDescEditor = editorState[1];
 
       var inputRef = useRef(null);
 
@@ -326,9 +346,20 @@ window.__ModuleLoader__.load({
         if (searchOpen && inputRef.current) inputRef.current.focus();
       }, [searchOpen]);
 
+      useEffect(function () {
+        if (typeof props.listDescriptions !== "function") return;
+        var cancelled = false;
+        props.listDescriptions().then(function (items) {
+          if (!cancelled) setDescriptions(items || {});
+        }).catch(function () {
+          if (!cancelled) setNotice("Не удалось загрузить описания проектов");
+        });
+        return function () { cancelled = true; };
+      }, [props.listDescriptions]);
+
       var model = useMemo(function () {
-        return buildModel(wsSnap, list, statusMap, now);
-      }, [wsSnap, list, statusMap, now]);
+        return buildModel(wsSnap, list, statusMap, now, descriptions);
+      }, [wsSnap, list, statusMap, now, descriptions]);
 
       var visibleProjects = useMemo(function () {
         return showEmpty ? model.projects : model.projects.filter(function (p) { return p.count > 0 || p.running; });
@@ -411,6 +442,59 @@ window.__ModuleLoader__.load({
       var startInFilter = function () {
         if (props.startSession) props.startSession(effFilter === "all" ? undefined : effFilter);
       };
+      var openDescriptionEditor = function (project) {
+        setDescEditor({
+          workspaceId: project.id,
+          title: project.title,
+          path: project.path,
+          draft: project.description || "",
+          base: project.description || "",
+          saving: false,
+          error: null,
+        });
+      };
+      useEffect(function () {
+        var onEdit = function (event) {
+          var detail = event.detail || {};
+          openDescriptionEditor({
+            id: detail.workspaceId,
+            title: detail.title,
+            path: detail.path,
+            description: detail.description || "",
+          });
+        };
+        window.addEventListener("dsh-claude-sidebar-feed:edit-description", onEdit);
+        return function () { window.removeEventListener("dsh-claude-sidebar-feed:edit-description", onEdit); };
+      }, []);
+      var openWorkspaceMenu = function (project, event) {
+        event.preventDefault();
+        if (typeof props.openWorkspaceMenu === "function") {
+          props.openWorkspaceMenu(project.id, project.path, project.title, { x: event.clientX, y: event.clientY }, project.description || "");
+        } else {
+          openDescriptionEditor(project);
+        }
+      };
+      var saveDescription = function () {
+        if (!descEditor || descEditor.saving || typeof props.saveDescription !== "function") return;
+        var draft = descEditor.draft.trim();
+        setDescEditor(Object.assign({}, descEditor, { saving: true, error: null }));
+        props.saveDescription(descEditor.workspaceId, draft).then(function (saved) {
+          setDescriptions(function (current) {
+            var next = Object.assign({}, current);
+            if (!saved.description) delete next[descEditor.workspaceId];
+            else next[descEditor.workspaceId] = saved;
+            return next;
+          });
+          setDescEditor(null);
+        }).catch(function (err) {
+          setDescEditor(function (current) {
+            return current ? Object.assign({}, current, {
+              saving: false,
+              error: (err && err.message) || "Не удалось сохранить описание",
+            }) : current;
+          });
+        });
+      };
 
       function renderCard(c) {
         return h(Card, { key: c.id, card: c, now: now, currentVisible: !panelActive, onOpen: openSession, onMenu: menuFor, onBadge: badgeClick, onRename: renameFor });
@@ -487,6 +571,7 @@ window.__ModuleLoader__.load({
                 dot: p.running,
                 hint: p.path || p.title,
                 onClick: function () { setFilter(effFilter === p.id ? "all" : p.id); },
+                onContextMenu: function (event) { openWorkspaceMenu(p, event); },
               }, p.title);
             }),
             extraChip ? h(Pill, {
@@ -508,7 +593,9 @@ window.__ModuleLoader__.load({
                 key: p.id,
                 type: "button",
                 className: "sbf-pop-item",
+                title: p.path || p.title,
                 onClick: function () { setFilter(p.id); setMoreOpen(false); },
+                onContextMenu: function (event) { setMoreOpen(false); openWorkspaceMenu(p, event); },
               },
                 h(IcFolder, { s: 11 }),
                 h("span", { className: "sbf-pop-name" }, p.title),
@@ -521,7 +608,9 @@ window.__ModuleLoader__.load({
                 key: p.id,
                 type: "button",
                 className: "sbf-pop-item",
+                title: p.path || p.title,
                 onClick: function () { setFilter(p.id); setMoreOpen(false); },
+                onContextMenu: function (event) { setMoreOpen(false); openWorkspaceMenu(p, event); },
               },
                 h(IcBranch, { s: 11 }),
                 h("span", { className: "sbf-pop-name" }, p.title),
@@ -542,6 +631,18 @@ window.__ModuleLoader__.load({
             h("div", { className: "sbf-sec-title" }, derived.q || effFilter !== "all" ? "Найдено" : "Недавние"),
             derived.recent.map(renderCard)) : null,
 
+          filterProject ? h("div", { className: "sbf-desc" },
+            h("div", { className: "sbf-desc-text" },
+              h("div", { className: "sbf-desc-title" }, filterProject.title),
+              h("div", { className: "sbf-desc-body" }, filterProject.description || "Описание проекта не задано")),
+            h("button", {
+              type: "button",
+              className: "sbf-icon-btn",
+              "aria-label": "Изменить описание проекта",
+              title: "Изменить описание",
+              onClick: function () { openDescriptionEditor(filterProject); },
+            }, h(IcEdit))) : null,
+
           emptyAll ? h("div", { className: "sbf-empty" },
             effFilter !== "all" && filterProject
               ? h(React.Fragment, null,
@@ -559,6 +660,47 @@ window.__ModuleLoader__.load({
             h(IcChevron, { up: noiseOpen }),
             h("span", null, "Мусорные сессии (" + derived.noise.length + ")")) : null,
           noiseOpen ? derived.noise.map(renderCard) : null),
+
+        descEditor ? h("div", { className: "sbf-modal-veil", onClick: function () {
+            if (!descEditor.saving) setDescEditor(null);
+          } },
+          h("div", {
+            className: "sbf-modal",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": "Описание проекта",
+            onClick: function (event) { event.stopPropagation(); },
+          },
+            h("div", { className: "sbf-modal-title" }, "Описание проекта"),
+            h("div", { className: "sbf-modal-sub" }, descEditor.title),
+            h("textarea", {
+              className: "sbf-desc-input",
+              value: descEditor.draft,
+              disabled: descEditor.saving,
+              placeholder: "Опишите цель, стек и соглашения проекта…",
+              "aria-label": "Описание проекта",
+              onChange: function (event) {
+                setDescEditor(Object.assign({}, descEditor, { draft: event.target.value, error: null }));
+              },
+              onKeyDown: function (event) {
+                if (event.key === "Escape") setDescEditor(null);
+                if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) saveDescription();
+              },
+            }),
+            descEditor.error ? h("div", { className: "sbf-modal-error", role: "alert" }, descEditor.error) : null,
+            h("div", { className: "sbf-modal-actions" },
+              h("button", {
+                type: "button",
+                className: "sbf-empty-btn",
+                disabled: descEditor.saving,
+                onClick: function () { setDescEditor(null); },
+              }, "Отмена"),
+              h("button", {
+                type: "button",
+                className: "sbf-empty-btn sbf-primary-btn",
+                disabled: descEditor.saving || descEditor.draft.trim() === descEditor.base,
+                onClick: saveDescription,
+              }, descEditor.saving ? "Сохранение…" : "Сохранить")))) : null,
 
         notice ? h("div", { className: "sbf-note", role: "status" },
           h("span", null, notice),
@@ -716,6 +858,21 @@ window.__ModuleLoader__.load({
       ".sbf-check input{accent-color:#D97757;margin:0}",
       ".sbf-veil{position:absolute;inset:0;z-index:25}",
 
+      ".sbf-desc{flex:none;display:flex;align-items:flex-start;gap:8px;margin:0 12px 7px;padding:8px 10px;border:1px solid rgba(25,25,24,.1);border-radius:9px;background:rgba(255,255,255,.34)}",
+      ".sbf-desc-text{flex:1;min-width:0}",
+      ".sbf-desc-title{font-size:11px;font-weight:600;color:#57544D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".sbf-desc-body{margin-top:2px;font-size:12px;line-height:1.35;color:#7A766E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}",
+      ".sbf-modal-veil{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(25,25,24,.28)}",
+      ".sbf-modal{width:min(560px,calc(100vw - 32px));box-sizing:border-box;padding:18px;border-radius:14px;background:#FBFAF6;border:1px solid rgba(25,25,24,.12);box-shadow:0 18px 60px rgba(25,25,24,.22);color:#191918}",
+      ".sbf-modal-title{font-size:16px;font-weight:600}",
+      ".sbf-modal-sub{margin-top:3px;font-size:12px;color:#8E8B82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".sbf-desc-input{box-sizing:border-box;width:100%;height:180px;min-height:120px;max-height:45vh;margin-top:12px;padding:10px;border:1px solid rgba(25,25,24,.14);border-radius:9px;background:rgba(255,255,255,.68);color:#191918;font:inherit;font-size:13px;line-height:1.45;resize:vertical;outline:none}",
+      ".sbf-desc-input:focus{border-color:#D97757}",
+      ".sbf-modal-error{margin-top:8px;font-size:12px;color:#9A3412}",
+      ".sbf-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}",
+      ".sbf-primary-btn{background:#D97757;border-color:#D97757;color:#fff}",
+      ".sbf-primary-btn:hover:not(:disabled){background:#C96648}",
+      ".sbf-primary-btn:disabled,.sbf-empty-btn:disabled{opacity:.45;cursor:default}",
       ".sbf-note{flex:none;display:flex;align-items:center;gap:6px;margin:4px 12px 6px;padding:6px 9px;border-radius:8px;background:rgba(217,87,87,.08);border:1px solid rgba(217,87,87,.2);color:#8A3B2E;font-size:12px;line-height:1.35}",
       ".sbf-note>span{flex:1;min-width:0}",
 
@@ -737,6 +894,35 @@ window.__ModuleLoader__.load({
         return svc.pickDirectory();
       };
 
+      var menus = ctx.get("contextMenus");
+      if (menus !== undefined && typeof menus.register === "function") {
+        ctx.effect(function () {
+          return menus.register({
+            id: "dsh-claude-sidebar-feed.description",
+            target: "workspace",
+            order: 200,
+            resolve: function (target) {
+              var upstream = ctx.get("workspaces");
+              if (upstream !== undefined && typeof upstream.setDescription === "function") return [];
+              return [{
+                id: "description",
+                label: "Описание проекта",
+                run: function () {
+                  window.dispatchEvent(new CustomEvent("dsh-claude-sidebar-feed:edit-description", {
+                    detail: {
+                      workspaceId: target.workspaceId,
+                      path: target.path,
+                      title: target.displayTitle,
+                      description: target.description || "",
+                    },
+                  }));
+                },
+              }];
+            },
+          });
+        }, "dsh-claude-sidebar-feed: workspace description menu");
+      }
+
       var slots = ctx.get("slots");
       if (slots !== undefined) {
         slots.inject("sidebar.workspaces", function () {
@@ -750,11 +936,35 @@ window.__ModuleLoader__.load({
                 var workspaces = ctx.get("workspaces");
                 return {
                   pickDirectory: pickDirectory,
+                  listDescriptions: function () {
+                    return fetch("/api/dsh-claude-sidebar-feed/descriptions", { credentials: "same-origin" })
+                      .then(function (response) {
+                        if (!response.ok) throw new Error("HTTP " + response.status);
+                        return response.json();
+                      })
+                      .then(function (body) { return body.descriptions || {}; });
+                  },
+                  saveDescription: function (workspaceId, description) {
+                    return fetch("/api/dsh-claude-sidebar-feed/descriptions", {
+                      method: "PUT",
+                      credentials: "same-origin",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ workspaceId: workspaceId, description: description }),
+                    }).then(function (response) {
+                      return response.json().then(function (body) {
+                        if (!response.ok) throw new Error(body.error || ("HTTP " + response.status));
+                        return body.workspace;
+                      });
+                    });
+                  },
                   open: uiWorkspace ? function (id) { uiWorkspace.openSession(id); } : undefined,
                   openSessionMenu: menus ? function (id, title, point, mode) {
                     var target = menus.active && menus.active.getSnapshot ? menus.active.getSnapshot() : null;
                     if (mode === "toggle" && target && target.kind === "session" && target.value.sessionId === id) menus.close();
                     else menus.open({ kind: "session", value: { sessionId: id, displayTitle: title } }, point);
+                  } : undefined,
+                  openWorkspaceMenu: menus ? function (workspaceId, path, title, point, description) {
+                    menus.open({ kind: "workspace", value: { workspaceId: workspaceId, path: path, displayTitle: title, description: description } }, point);
                   } : undefined,
                   startSession: uiWorkspace ? function (workspaceId) { uiWorkspace.startSession(workspaceId); } : undefined,
                   createWorkspace: workspaces ? function (input) { return workspaces.create(input); } : undefined,
