@@ -63,3 +63,32 @@ body {
   font-size: 12px;
   letter-spacing: 0;
 }
+
+/* Kanban board: full-width panel and fluid columns when the skin loads after the plugin bundle. */
+.kanban-panel {
+  box-sizing: border-box !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 24px 24px 32px !important;
+}
+
+.kanban-board-scroll {
+  width: 100% !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+  overflow-x: auto !important;
+}
+
+.kanban-column {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  min-width: 260px !important;
+  max-width: none !important;
+}
+
+@media (max-width: 640px) {
+  .kanban-column {
+    flex: 0 0 272px !important;
+    min-width: 272px !important;
+  }
+}
