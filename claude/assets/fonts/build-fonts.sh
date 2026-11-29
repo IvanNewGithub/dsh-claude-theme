@@ -6,9 +6,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
-# Subset ranges as declared by Google Fonts css2 for the same families.
-UR_LATIN="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
-UR_CYRILLIC="U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"
 
 # family<TAB>css2-spec
 FACES=$(cat <<'EOF'
@@ -39,28 +36,11 @@ while IFS=$'\t' read -r fam spec; do
     slug=$(printf '%s' "$family" | tr 'A-Z ' 'a-z-')
     out="${slug}-${style}.woff2"
     [ -f "$out" ] || curl -sS -o "$out" "$url"
-    printf "@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:swap;src:url(assets/fonts/%s) format('woff2');unicode-range:%s}\n" \
-      "$family" "$style" "$weight" "$out" "$UR_LATIN" >> fonts.generated.css
+    printf "@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:swap;src:url(assets/fonts/%s) format('woff2')}\n" \
+      "$family" "$style" "$weight" "$out" >> fonts.generated.css
   done < .faces
   rm -f "$css" .faces
 done <<< "$FACES"
-
-# JetBrains Mono also carries the Cyrillic fallback for the serif stack
-# (Songti SC swaps Cyrillic Х/Ф — bug fixed by ranking JB Mono above it).
-# The latin subset ships under its own unicode-range; cyrillic gets its own
-# faces so every codepoint maps to exactly one @font-face (fontsource woff2s
-# are the same Google-Fonts subsets).
-CYR_JB=(
-  "normal https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono:vf@latest/cyrillic-wght-normal.woff2"
-  "italic https://cdn.jsdelivr.net/fontsource/fonts/jetbrains-mono:vf@latest/cyrillic-wght-italic.woff2"
-)
-for entry in "${CYR_JB[@]}"; do
-  style=${entry%% *}; url=${entry##* }
-  out="jetbrains-mono-cyrillic-${style}.woff2"
-  [ -f "$out" ] || curl -sS -o "$out" "$url"
-  printf "@font-face{font-family:'JetBrains Mono';font-style:%s;font-weight:100 800;font-display:swap;src:url(assets/fonts/%s) format('woff2');unicode-range:%s}\n" \
-    "$style" "$out" "$UR_CYRILLIC" >> fonts.generated.css
-done
 
 rm -f *.blocks *.files .faces .face.css
 echo "=== vendored ==="; ls -la *.woff2 | awk '{printf "%8d  %s\n",$5,$9}'

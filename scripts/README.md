@@ -203,11 +203,8 @@ bash claude/assets/fonts/build-fonts.sh
 | Newsreader | `ital,opsz,wght@0,6..72,200..800;1,6..72,200..800` | `newsreader-normal.woff2`、`newsreader-italic.woff2` |
 | Inter | `wght@100..900` | `inter-normal.woff2` |
 | JetBrains Mono | `wght@100..800` | `jetbrains-mono-normal.woff2` |
-| JetBrains Mono（西里尔，fontsource 镜像） | `cyrillic-wght` | `jetbrains-mono-cyrillic-normal.woff2`、`jetbrains-mono-cyrillic-italic.woff2` |
 
-合计约 390 KB。**需要联网**，且 Google Fonts 的接口结构变了脚本就会失效（它依赖 `/* latin */` 这个注释块的格式）。
-
-西里尔子集单独成 face：latin 与 cyrillic 各带 `unicode-range`，每个码位只命中一个 `@font-face`——衬线栈用 `'JetBrains Mono'` 顶替 Georgia 充当西里尔回退（macOS 的 Songti SC 会把 Х/Ф 字形对调）。
+合计约 364 KB。**需要联网**，且 Google Fonts 的接口结构变了脚本就会失效（它依赖 `/* latin */` 这个注释块的格式）。
 
 中文字体有意不在此列：CJK 每字重约 20 MB，随包分发不现实，中文回退到系统 `Noto Serif CJK SC`。
 
