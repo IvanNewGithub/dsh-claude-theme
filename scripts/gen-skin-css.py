@@ -248,7 +248,7 @@ DARK = {
 # ---- Fonts -----------------------------------------------------------------
 # Claude voice: serif display + humanist sans UI. Chinese falls back to the
 # system Noto Serif CJK SC (20MB/weight — never vendored).
-SERIF = "'Newsreader','Noto Serif CJK SC','Source Han Serif SC','Songti SC',Georgia,serif"
+SERIF = "'Newsreader','Noto Serif CJK SC','Source Han Serif SC',Georgia,'Songti SC',serif"
 SANS  = "'Inter','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
 MONO  = "'JetBrains Mono','Noto Sans Mono CJK SC',ui-monospace,SFMono-Regular,Menlo,monospace"
 
