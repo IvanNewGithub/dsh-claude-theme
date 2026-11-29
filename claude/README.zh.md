@@ -14,8 +14,9 @@
   `#faf9f5`，强调色取应用实际的珊瑚橙 `#d97757`（营销页用的是另一个值
   `#cc785c`，本主题有意不用）。
 - **衬线正文**：markdown 正文、标题与引用走 Newsreader 衬线体，界面外壳走
-  Inter，代码走 JetBrains Mono。四个 woff2 全部自托管在 `assets/fonts/`，
-  不发起任何外部请求；中文回退到系统 Noto Serif CJK SC。
+  Inter，代码走 JetBrains Mono。六个 woff2 全部自托管在 `assets/fonts/`，
+  不发起任何外部请求；西里尔字母回退到自带的 JetBrains Mono 西里尔子集
+  （Songti SC 会把 Х/Ф 字形对调），中文回退到系统 Noto Serif CJK SC。
 - **暖黑深色模式**：`#181715` 而非纯黑，亮暗两套各 97 条别名 token。
 - **278 个 `--dsw-*` token 全部显式声明**，不依赖加载器的 token 自动派生。
 
@@ -72,11 +73,11 @@ dsh plugin --profile web add <仓库路径>/plugins/skin
 ## 来源与版权
 
 - 样式代码（`skin.css` / `patches.css`）：aklnaaw 原创，随本仓库以 MIT 发布。
-- 内置字体 `assets/fonts/` 下四份 woff2，均为 SIL Open Font License 1.1，随附版权声明与许可全文（见目录内 `LICENSE`）：
+- 内置字体 `assets/fonts/` 下六份 woff2，均为 SIL Open Font License 1.1，随附版权声明与许可全文（见目录内 `LICENSE`）：
   - `newsreader-normal.woff2`、`newsreader-italic.woff2`：Newsreader，Copyright 2020 The Newsreader Project Authors。
   - `inter-normal.woff2`：Inter，Copyright 2016 The Inter Project Authors。
-  - `jetbrains-mono-normal.woff2`：JetBrains Mono，Copyright 2020 The JetBrains Mono Project Authors。
-  - 四者均为 Google Fonts 的 latin 子集构建，不含中文；中文走系统字体回退。
+  - `jetbrains-mono-normal.woff2`、`jetbrains-mono-cyrillic-normal.woff2`、`jetbrains-mono-cyrillic-italic.woff2`：JetBrains Mono，Copyright 2020 The JetBrains Mono Project Authors。
+  - Newsreader 与 Inter 为 Google Fonts 的 latin 子集构建，不含中文；中文走系统字体回退。JetBrains Mono 另带西里尔子集，作为衬线栈的西里尔回退（macOS 的 Songti SC 会把西里尔 Х/Ф 字形对调）。
 - 预览图 `preview/light.jpg`、`preview/dark.jpg`：真实运行界面的截图，不含第三方美术素材。
 - 本皮肤复刻 claude.ai 应用界面的观感。「Claude」与「Anthropic」是 Anthropic PBC 的商标；本皮肤为风格致敬，与 Anthropic 无隶属或背书关系。Anthropic 实际使用的 Copernicus 与 StyreneB 为商业授权字体，未包含在内，此处以开源的 Newsreader 与 Inter 替代。
 

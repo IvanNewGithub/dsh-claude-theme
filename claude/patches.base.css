@@ -33,7 +33,7 @@
  * 1. Palette plumbing
  * ------------------------------------------------------------------------- */
 :root {
-  --cl-serif: 'Newsreader', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, 'Songti SC', serif;
+  --cl-serif: 'Newsreader', 'Noto Serif CJK SC', 'Source Han Serif SC', 'JetBrains Mono', 'Songti SC', serif;
   --cl-sans: 'Inter', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --cl-mono: 'JetBrains Mono', 'Noto Sans Mono CJK SC', ui-monospace, SFMono-Regular, Menlo, monospace;
   --cl-coral: #d97757;

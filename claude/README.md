@@ -15,9 +15,10 @@ alongside the other themes in the skin center package.
   warm cream `#faf9f5`, and the accent is the app's coral `#d97757` (the
   marketing site uses `#cc785c`; this theme deliberately does not).
 - **Serif reading text**: markdown prose, headings and quotes use Newsreader,
-  UI chrome uses Inter, code uses JetBrains Mono. All four woff2 files are
-  self-hosted under `assets/fonts/` with no external requests; CJK falls back to
-  the system Noto Serif CJK SC.
+  UI chrome uses Inter, code uses JetBrains Mono. All six woff2 files are
+  self-hosted under `assets/fonts/` with no external requests; Cyrillic falls
+  back to the vendored JetBrains Mono cyrillic faces (Songti SC swaps Х/Ф),
+  CJK falls back to the system Noto Serif CJK SC.
 - **Warm-black dark mode**: `#181715` rather than pure black, with 97 alias
   tokens remapped per mode.
 - **All 278 `--dsw-*` tokens declared explicitly**, with no reliance on the
@@ -85,12 +86,15 @@ repository.
 ## Source and copyright
 
 - Stylesheets (`skin.css` / `patches.css`): original work by aklnaaw, released with this repository under MIT.
-- The four woff2 files under `assets/fonts/` are licensed under the SIL Open Font License 1.1, with the
+- The six woff2 files under `assets/fonts/` are licensed under the SIL Open Font License 1.1, with the
   copyright notice and full license text included in this directory's `LICENSE`:
   - `newsreader-normal.woff2`, `newsreader-italic.woff2`: Newsreader, Copyright 2020 The Newsreader Project Authors.
   - `inter-normal.woff2`: Inter, Copyright 2016 The Inter Project Authors.
-  - `jetbrains-mono-normal.woff2`: JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors.
-  - All four are latin-subset builds from Google Fonts and contain no CJK; Chinese falls back to system fonts.
+  - `jetbrains-mono-normal.woff2`, `jetbrains-mono-cyrillic-normal.woff2`,
+    `jetbrains-mono-cyrillic-italic.woff2`: JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors.
+  - Newsreader and Inter are latin-subset builds from Google Fonts and contain no CJK; Chinese falls back
+    to system fonts. JetBrains Mono also ships the cyrillic subset — it is the Cyrillic fallback in the
+    serif stack (Songti SC swaps the outlines of Cyrillic Х/Ф on macOS).
 - Preview images `preview/light.jpg` and `preview/dark.jpg`: screenshots of the real
   running UI; no third-party artwork is used.
 - This skin reproduces the visual language of the claude.ai interface. "Claude" and "Anthropic" are
