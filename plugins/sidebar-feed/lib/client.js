@@ -20,7 +20,7 @@ window.__ModuleLoader__.load({
     var useMemo = React.useMemo;
     var useRef = React.useRef;
 
-    var SHADOW = -10;
+    var SHADOW = -100;
     var TOP_PILLS = 5;
     var RECENT_LIMIT = 50;
     /* Registered host workspaces get "<title>-<hex>" names for worktree
@@ -54,7 +54,10 @@ window.__ModuleLoader__.load({
     }
 
     function relTime(at, now) {
-      var d = Math.max(0, now - at);
+      var t = typeof at === "number" ? at : (Date.parse(String(at || "")) || 0);
+      var n = typeof now === "number" ? now : Date.now();
+      var d = Math.max(0, n - t);
+      if (isNaN(d) || t <= 0) return "—";
       var m = Math.floor(d / 60000);
       if (m < 1) return "сейчас";
       if (m < 60) return m + " мин";
@@ -139,28 +142,37 @@ window.__ModuleLoader__.load({
     /* ------------------------------------------------------------ model */
 
     function buildModel(wsSnap, list, statusMap, now, descriptions) {
-      var items = (wsSnap && wsSnap.items) || [];
+      var items = (wsSnap && Array.isArray(wsSnap.items)) ? wsSnap.items : [];
       var archived = {};
-      ((wsSnap && wsSnap.archivedSessionIds) || []).forEach(function (id) { archived[id] = true; });
-      var byId = (list && list.byId) || {};
-      var ids = (list && list.ids) || [];
+      var archivedList = (wsSnap && Array.isArray(wsSnap.archivedSessionIds)) ? wsSnap.archivedSessionIds : [];
+      archivedList.forEach(function (id) { if (id) archived[id] = true; });
+      var byId = (list && list.byId && typeof list.byId === "object") ? list.byId : {};
+      var ids = (list && Array.isArray(list.ids)) ? list.ids : [];
 
       var wsOf = {};
       items.forEach(function (w) {
-        (w.sessionIds || []).forEach(function (sid) { wsOf[sid] = w; });
+        if (!w || typeof w !== "object") return;
+        var sids = Array.isArray(w.sessionIds) ? w.sessionIds : [];
+        sids.forEach(function (sid) { if (sid) wsOf[sid] = w; });
       });
 
       var coreByLower = {};
       items.forEach(function (w) {
-        if (!isWorktreeTitle(w.title)) coreByLower[String(w.title || "").toLowerCase()] = w;
+        if (!w || typeof w !== "object") return;
+        var title = typeof w.title === "string" ? w.title : "";
+        if (!isWorktreeTitle(title)) coreByLower[title.toLowerCase()] = w;
       });
       var core = [];
       var worktrees = [];
       var wtParentOf = {};
       items.forEach(function (w) {
-        if (isWorktreeTitle(w.title)) {
-          var parent = coreByLower[stripHash(w.title).toLowerCase()];
-          if (parent) wtParentOf[w.workspaceId] = parent.workspaceId;
+        if (!w || typeof w !== "object") return;
+        var title = typeof w.title === "string" ? w.title : "";
+        var wid = w.workspaceId || w.id || "";
+        if (isWorktreeTitle(title)) {
+          var stripped = stripHash(title).toLowerCase();
+          var parent = coreByLower[stripped];
+          if (parent) wtParentOf[wid] = parent.workspaceId || parent.id;
           else worktrees.push(w);
         } else {
           core.push(w);
@@ -169,6 +181,7 @@ window.__ModuleLoader__.load({
 
       var act = {};
       function bump(pid, at, running) {
+        if (!pid) return;
         var a = act[pid] || (act[pid] = { last: 0, running: false, count: 0 });
         a.count++;
         if (at > a.last) a.last = at;
@@ -177,46 +190,58 @@ window.__ModuleLoader__.load({
 
       var cards = [];
       ids.forEach(function (id) {
+        if (!id) return;
         var s = byId[id];
-        if (!s || archived[id]) return;
+        if (!s || typeof s !== "object" || archived[id]) return;
         var st = statusMap && typeof statusMap.get === "function" ? statusMap.get(id) : null;
         var running = !!(st && st.running) || s.running === true;
         var pending = !!(st && st.pendingInteraction);
         var w = wsOf[id] || null;
-        var projectId = w ? (wtParentOf[w.workspaceId] || w.workspaceId) : null;
+        var wid = w ? (w.workspaceId || w.id || null) : null;
+        var projectId = wid ? (wtParentOf[wid] || wid) : null;
         var inProgress = running || pending;
+        var titleStr = typeof s.displayTitle === "string" && s.displayTitle
+          ? s.displayTitle
+          : (typeof s.title === "string" && s.title ? s.title : String(id));
+        var wTitle = w && typeof w.title === "string" ? w.title : "";
+        var wPath = w && typeof w.path === "string" ? w.path : "";
+        var sCwd = typeof s.cwd === "string" ? s.cwd : "";
         var card = {
-          id: id,
-          title: s.displayTitle || s.title || id,
-          updatedAt: s.updatedAt || 0,
+          id: String(id),
+          title: titleStr,
+          updatedAt: typeof s.updatedAt === "number" ? s.updatedAt : (Date.parse(String(s.updatedAt || "")) || 0),
           running: running,
           pending: pending,
           unread: !!(st && st.completionUnread),
           inProgress: inProgress,
           current: !!(s.retainedBy && s.retainedBy.mainView > 0),
-          wid: w ? w.workspaceId : null,
-          wpath: w ? w.path : "",
+          wid: wid,
+          wpath: wPath,
           projectId: projectId,
-          badge: w ? stripHash(w.title) : baseName(s.cwd),
-          isWt: !!(w && isWorktreeTitle(w.title)),
-          looseWt: !!(w && isWorktreeTitle(w.title) && !wtParentOf[w.workspaceId]),
-          cwd: s.cwd || "",
+          badge: wTitle ? stripHash(wTitle) : baseName(sCwd),
+          isWt: !!(wTitle && isWorktreeTitle(wTitle)),
+          looseWt: !!(wTitle && isWorktreeTitle(wTitle) && !wtParentOf[wid]),
+          cwd: sCwd,
         };
         if (projectId) bump(projectId, card.updatedAt, inProgress);
         cards.push(card);
       });
 
       cards.forEach(function (c) {
-        c.noise = !c.inProgress && NOISE_RE.test(c.title.trim()) && (now - c.updatedAt) > NOISE_AGE_MS;
+        var tStr = typeof c.title === "string" ? c.title.trim() : "";
+        c.noise = !c.inProgress && NOISE_RE.test(tStr) && (now - c.updatedAt) > NOISE_AGE_MS;
       });
 
       function projectOf(w) {
-        var a = act[w.workspaceId] || { last: Date.parse(w.updatedAt || "") || 0, running: false, count: 0 };
-        var sidecar = descriptions && descriptions[w.workspaceId];
+        var wid = w.workspaceId || w.id || "";
+        var a = act[wid] || { last: Date.parse(String(w.updatedAt || "")) || 0, running: false, count: 0 };
+        var sidecar = descriptions && descriptions[wid];
+        var title = typeof w.title === "string" ? w.title : (baseName(w.path) || wid);
+        var path = typeof w.path === "string" ? w.path : "";
         return {
-          id: w.workspaceId,
-          title: w.title,
-          path: w.path,
+          id: wid,
+          title: title,
+          path: path,
           description: w.description || (sidecar && sidecar.description) || "",
           last: a.last,
           running: a.running,
@@ -224,9 +249,9 @@ window.__ModuleLoader__.load({
         };
       }
       var projects = core.map(projectOf);
-      projects.sort(function (x, y) { return y.last - x.last; });
+      projects.sort(function (x, y) { return (y.last || 0) - (x.last || 0); });
       var looseWts = worktrees.map(projectOf);
-      looseWts.sort(function (x, y) { return y.last - x.last; });
+      looseWts.sort(function (x, y) { return (y.last || 0) - (x.last || 0); });
 
       return { cards: cards, projects: projects, worktrees: looseWts };
     }
@@ -249,17 +274,24 @@ window.__ModuleLoader__.load({
     /* ------------------------------------------------------------ card */
 
     function Card(props) {
-      var c = props.card;
+      var c = props.card || {};
       var onMenu = function (e) {
         e.stopPropagation();
         var r = e.currentTarget.getBoundingClientRect();
-        props.onMenu(c, { x: r.left, y: r.bottom + 4 });
+        if (typeof props.onMenu === "function") {
+          props.onMenu(c, { x: r.left, y: r.bottom + 4 });
+        }
       };
       var onBadge = function (e) {
         e.stopPropagation();
-        props.onBadge(c);
+        if (typeof props.onBadge === "function") {
+          props.onBadge(c);
+        }
       };
       var icon = c.isWt ? h(IcBranch, { s: 11 }) : h(IcFolder, { s: 11 });
+      var cardTitle = typeof c.title === "string" ? c.title : String(c.id || "");
+      var badgeName = typeof c.badge === "string" && c.badge ? c.badge : "—";
+      var hint = typeof c.wpath === "string" && c.wpath ? c.wpath : (typeof c.cwd === "string" && c.cwd ? c.cwd : "без проекта");
       return h("div", {
         className: cls(
           "sbf-card",
@@ -267,26 +299,26 @@ window.__ModuleLoader__.load({
           c.current && props.currentVisible && "sbf-card-on"),
         role: "button",
         tabIndex: 0,
-        title: c.title,
-        onClick: function () { props.onOpen(c); },
+        title: cardTitle,
+        onClick: function () { if (typeof props.onOpen === "function") props.onOpen(c); },
         onKeyDown: function (e) {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            props.onOpen(c);
+            if (typeof props.onOpen === "function") props.onOpen(c);
           }
         },
-        onDoubleClick: function () { props.onRename(c); },
+        onDoubleClick: function () { if (typeof props.onRename === "function") props.onRename(c); },
       },
         h("div", { className: "sbf-card-r1" },
           c.inProgress ? h("span", { className: "sbf-spin", "aria-hidden": "true" }) : null,
-          h("span", { className: "sbf-card-title" }, c.title)),
+          h("span", { className: "sbf-card-title" }, cardTitle)),
         h("div", { className: "sbf-card-r2" },
           h("button", {
             type: "button",
             className: "sbf-badge",
-            title: c.wpath || c.cwd || "без проекта",
+            title: hint,
             onClick: onBadge,
-          }, icon, h("span", { className: "sbf-badge-name" }, c.badge || "—")),
+          }, icon, h("span", { className: "sbf-badge-name" }, badgeName)),
           h("span", { className: "sbf-time" }, relTime(c.updatedAt, props.now)),
           c.unread ? h("span", { className: "sbf-unread" }) : null),
         h("div", { className: "sbf-card-actions" },
@@ -301,16 +333,16 @@ window.__ModuleLoader__.load({
 
     /* ------------------------------------------------------------ main */
 
-    function SidebarFeed(props) {
+    function SidebarFeedCore(props) {
       var wide = props.wide !== false;
-      var scroller = props.useSectionScroller ? props.useSectionScroller() : null;
+      var scroller = props.scroller || null;
       var nowState = useState(function () { return Date.now(); });
       var now = nowState[0];
       var setNow = nowState[1];
-      var wsSnap = props.useWorkspaces ? props.useWorkspaces(function (s) { return s; }) : null;
-      var list = props.useSessions ? props.useSessions(function (s) { return s; }) : null;
-      var statusMap = props.useSessionStatus ? props.useSessionStatus(function (s) { return s; }) : null;
-      var panelActive = props.usePanelInfo ? props.usePanelInfo(function (i) { return !!(i && i.activePanelId); }) : false;
+      var wsSnap = props.wsSnap || null;
+      var list = props.list || null;
+      var statusMap = props.statusMap || null;
+      var panelActive = props.panelActive === true;
 
       var filterState = useState("all");
       var filter = filterState[0], setFilter = filterState[1];
@@ -362,58 +394,53 @@ window.__ModuleLoader__.load({
       }, [wsSnap, list, statusMap, now, descriptions]);
 
       var visibleProjects = useMemo(function () {
-        return showEmpty ? model.projects : model.projects.filter(function (p) { return p.count > 0 || p.running; });
+        var projs = (model && Array.isArray(model.projects)) ? model.projects : [];
+        return showEmpty ? projs : projs.filter(function (p) { return p && (p.count > 0 || p.running); });
       }, [model, showEmpty]);
 
       var derived = useMemo(function () {
         var live = {};
-        model.projects.concat(model.worktrees).forEach(function (p) { live[p.id] = true; });
+        var projs = (model && Array.isArray(model.projects)) ? model.projects : [];
+        var wts = (model && Array.isArray(model.worktrees)) ? model.worktrees : [];
+        projs.concat(wts).forEach(function (p) { if (p && p.id) live[p.id] = true; });
         var effFilter = filter !== "all" && !live[filter] ? "all" : filter;
-        var q = query.trim().toLowerCase();
+        var q = typeof query === "string" ? query.trim().toLowerCase() : "";
         function hit(c) {
+          if (!c) return false;
           if (effFilter !== "all" && c.projectId !== effFilter) return false;
           if (!q) return true;
-          return c.title.toLowerCase().indexOf(q) >= 0
-            || c.badge.toLowerCase().indexOf(q) >= 0
-            || c.wpath.toLowerCase().indexOf(q) >= 0
-            || c.cwd.toLowerCase().indexOf(q) >= 0;
+          var t = typeof c.title === "string" ? c.title.toLowerCase() : "";
+          var b = typeof c.badge === "string" ? c.badge.toLowerCase() : "";
+          var w = typeof c.wpath === "string" ? c.wpath.toLowerCase() : "";
+          var d = typeof c.cwd === "string" ? c.cwd.toLowerCase() : "";
+          return t.indexOf(q) >= 0 || b.indexOf(q) >= 0 || w.indexOf(q) >= 0 || d.indexOf(q) >= 0;
         }
         var running = [];
         var recent = [];
         var noise = [];
-        model.cards.forEach(function (c) {
+        var cards = (model && Array.isArray(model.cards)) ? model.cards : [];
+        cards.forEach(function (c) {
           if (!hit(c)) return;
           if (c.inProgress) running.push(c);
           else if (c.noise) noise.push(c);
           else recent.push(c);
         });
-        running.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
-        recent.sort(function (a, b) { return b.updatedAt - a.updatedAt; });
+        running.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
+        recent.sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
         return { running: running, recent: recent.slice(0, RECENT_LIMIT), noise: noise, q: q, effFilter: effFilter };
       }, [model, filter, query]);
-
-      if (!wide) {
-        var runningCount = model.cards.filter(function (c) { return c.inProgress; }).length;
-        return h("div", { className: "sbf-rail" },
-          h("button", {
-            type: "button",
-            className: "sbf-rail-btn",
-            "aria-label": "Развернуть сайдбар",
-            title: "Развернуть сайдбар",
-            onClick: function () { if (props.expandSidebar) props.expandSidebar(); },
-          }, h(IcExpand)),
-          runningCount > 0 ? h("span", { className: "sbf-rail-dot" }) : null);
-      }
 
       var effFilter = derived.effFilter;
       var topPills = visibleProjects.slice(0, TOP_PILLS);
       var overflow = visibleProjects.slice(TOP_PILLS);
-      var looseOverflow = model.worktrees.filter(function (p) { return showEmpty || p.count > 0 || p.running; });
+      var allWts = (model && Array.isArray(model.worktrees)) ? model.worktrees : [];
+      var looseOverflow = allWts.filter(function (p) { return p && (showEmpty || p.count > 0 || p.running); });
       var filterProject = null;
       if (effFilter !== "all") {
-        filterProject = model.projects.concat(model.worktrees).filter(function (p) { return p.id === effFilter; })[0] || null;
+        var allProjs = (model && Array.isArray(model.projects)) ? model.projects : [];
+        filterProject = allProjs.concat(allWts).filter(function (p) { return p && p.id === effFilter; })[0] || null;
       }
-      var extraChip = filterProject && !topPills.some(function (p) { return p.id === effFilter; }) ? filterProject : null;
+      var extraChip = filterProject && !topPills.some(function (p) { return p && p.id === effFilter; }) ? filterProject : null;
 
       var openSession = function (c) { if (props.open) props.open(c.id); };
       var menuFor = function (c, point) {
@@ -466,6 +493,21 @@ window.__ModuleLoader__.load({
         window.addEventListener("dsh-claude-sidebar-feed:edit-description", onEdit);
         return function () { window.removeEventListener("dsh-claude-sidebar-feed:edit-description", onEdit); };
       }, []);
+
+      if (!wide) {
+        var allCards = (model && Array.isArray(model.cards)) ? model.cards : [];
+        var runningCount = allCards.filter(function (c) { return c && c.inProgress; }).length;
+        return h("div", { className: "sbf-rail" },
+          h("button", {
+            type: "button",
+            className: "sbf-rail-btn",
+            "aria-label": "Развернуть сайдбар",
+            title: "Развернуть сайдбар",
+            onClick: function () { if (props.expandSidebar) props.expandSidebar(); },
+          }, h(IcExpand)),
+          runningCount > 0 ? h("span", { className: "sbf-rail-dot" }) : null);
+      }
+
       var openWorkspaceMenu = function (project, event) {
         event.preventDefault();
         if (typeof props.openWorkspaceMenu === "function") {
@@ -565,21 +607,25 @@ window.__ModuleLoader__.load({
               onClick: function () { setFilter("all"); },
             }, "Все"),
             topPills.map(function (p) {
+              if (!p) return null;
+              var pid = p.id || p.title || "";
+              var pTitle = p.title || "—";
               return h(Pill, {
-                key: p.id,
+                key: pid,
                 active: effFilter === p.id,
-                dot: p.running,
-                hint: p.path || p.title,
+                dot: !!p.running,
+                hint: p.path || pTitle,
                 onClick: function () { setFilter(effFilter === p.id ? "all" : p.id); },
                 onContextMenu: function (event) { openWorkspaceMenu(p, event); },
-              }, p.title);
+              }, pTitle);
             }),
             extraChip ? h(Pill, {
+              key: extraChip.id || "extra-filter",
               active: true,
-              dot: extraChip.running,
-              hint: extraChip.path || extraChip.title,
+              dot: !!extraChip.running,
+              hint: extraChip.path || extraChip.title || "Проект",
               onClick: function () { setFilter("all"); },
-            }, extraChip.title) : null,
+            }, extraChip.title || "—") : null,
             (overflow.length > 0 || looseOverflow.length > 0) ? h(Pill, {
               active: moreOpen,
               hint: "Остальные проекты",
@@ -589,31 +635,37 @@ window.__ModuleLoader__.load({
           moreOpen ? h("div", { className: "sbf-pop" },
             overflow.length > 0 ? h("div", { className: "sbf-pop-label" }, "Проекты") : null,
             overflow.map(function (p) {
+              if (!p) return null;
+              var pid = p.id || p.title || "";
+              var pTitle = p.title || "—";
               return h("button", {
-                key: p.id,
+                key: pid,
                 type: "button",
                 className: "sbf-pop-item",
-                title: p.path || p.title,
+                title: p.path || pTitle,
                 onClick: function () { setFilter(p.id); setMoreOpen(false); },
                 onContextMenu: function (event) { setMoreOpen(false); openWorkspaceMenu(p, event); },
               },
                 h(IcFolder, { s: 11 }),
-                h("span", { className: "sbf-pop-name" }, p.title),
+                h("span", { className: "sbf-pop-name" }, pTitle),
                 p.running ? h("span", { className: "sbf-pill-dot" }) : null,
                 p.count > 0 ? h("span", { className: "sbf-pop-count" }, String(p.count)) : null);
             }),
             looseOverflow.length > 0 ? h("div", { className: "sbf-pop-label" }, "Ворктри") : null,
             looseOverflow.map(function (p) {
+              if (!p) return null;
+              var pid = p.id || p.title || "";
+              var pTitle = p.title || "—";
               return h("button", {
-                key: p.id,
+                key: pid,
                 type: "button",
                 className: "sbf-pop-item",
-                title: p.path || p.title,
+                title: p.path || pTitle,
                 onClick: function () { setFilter(p.id); setMoreOpen(false); },
                 onContextMenu: function (event) { setMoreOpen(false); openWorkspaceMenu(p, event); },
               },
                 h(IcBranch, { s: 11 }),
-                h("span", { className: "sbf-pop-name" }, p.title),
+                h("span", { className: "sbf-pop-name" }, pTitle),
                 p.running ? h("span", { className: "sbf-pill-dot" }) : null,
                 p.count > 0 ? h("span", { className: "sbf-pop-count" }, String(p.count)) : null);
             })) : null),
@@ -621,7 +673,7 @@ window.__ModuleLoader__.load({
         h("div", {
           className: "sbf-feed",
           "data-sidebar-list-area": "",
-          ref: scroller ? scroller.bindScrollerRef : undefined,
+          ref: (scroller && typeof scroller.bindScrollerRef === "function") ? scroller.bindScrollerRef : undefined,
         },
           derived.running.length > 0 ? h("div", { className: "sbf-sec" },
             h("div", { className: "sbf-sec-title" }, "Сейчас работают"),
@@ -710,6 +762,121 @@ window.__ModuleLoader__.load({
           className: "sbf-veil",
           onClick: function () { setMoreOpen(false); setOptsOpen(false); },
         }) : null);
+    }
+
+    function SectionScrollerBridge(props) {
+      return typeof props.useSectionScroller === "function"
+        ? h(SectionScrollerConnected, props)
+        : h(SectionScrollerMissing, props);
+    }
+
+    function SectionScrollerConnected(props) {
+      var scroller = props.useSectionScroller();
+      return h(WorkspacesBridge, Object.assign({}, props, { scroller: scroller }));
+    }
+
+    function SectionScrollerMissing(props) {
+      return h(WorkspacesBridge, Object.assign({}, props, { scroller: null }));
+    }
+
+    function WorkspacesBridge(props) {
+      return typeof props.useWorkspaces === "function"
+        ? h(WorkspacesConnected, props)
+        : h(WorkspacesMissing, props);
+    }
+
+    function WorkspacesConnected(props) {
+      var wsSnap = props.useWorkspaces(function (s) { return s; });
+      return h(SessionsBridge, Object.assign({}, props, { wsSnap: wsSnap }));
+    }
+
+    function WorkspacesMissing(props) {
+      return h(SessionsBridge, Object.assign({}, props, { wsSnap: null }));
+    }
+
+    function SessionsBridge(props) {
+      return typeof props.useSessions === "function"
+        ? h(SessionsConnected, props)
+        : h(SessionsMissing, props);
+    }
+
+    function SessionsConnected(props) {
+      var list = props.useSessions(function (s) { return s; });
+      return h(SessionStatusBridge, Object.assign({}, props, { list: list }));
+    }
+
+    function SessionsMissing(props) {
+      return h(SessionStatusBridge, Object.assign({}, props, { list: null }));
+    }
+
+    function SessionStatusBridge(props) {
+      return typeof props.useSessionStatus === "function"
+        ? h(SessionStatusConnected, props)
+        : h(SessionStatusMissing, props);
+    }
+
+    function SessionStatusConnected(props) {
+      var statusMap = props.useSessionStatus(function (s) { return s; });
+      return h(PanelInfoBridge, Object.assign({}, props, { statusMap: statusMap }));
+    }
+
+    function SessionStatusMissing(props) {
+      return h(PanelInfoBridge, Object.assign({}, props, { statusMap: null }));
+    }
+
+    function PanelInfoBridge(props) {
+      return typeof props.usePanelInfo === "function"
+        ? h(PanelInfoConnected, props)
+        : h(PanelInfoMissing, props);
+    }
+
+    function PanelInfoConnected(props) {
+      var panelActive = props.usePanelInfo(function (i) { return !!(i && i.activePanelId); });
+      return h(SidebarFeedCore, Object.assign({}, props, { panelActive: panelActive }));
+    }
+
+    function PanelInfoMissing(props) {
+      return h(SidebarFeedCore, Object.assign({}, props, { panelActive: false }));
+    }
+
+    function SidebarFeed(props) {
+      return h(SectionScrollerBridge, props);
+    }
+
+    function SidebarErrorBoundary(props) {
+      React.Component.call(this, props);
+      this.state = { hasError: false, error: null };
+    }
+    SidebarErrorBoundary.prototype = Object.create(React.Component.prototype);
+    SidebarErrorBoundary.prototype.constructor = SidebarErrorBoundary;
+    SidebarErrorBoundary.getDerivedStateFromError = function (error) {
+      return { hasError: true, error: error };
+    };
+    SidebarErrorBoundary.prototype.componentDidCatch = function (error, info) {
+      console.error("[dsh-claude-sidebar-feed] Component crash caught by boundary:", error, info);
+    };
+    SidebarErrorBoundary.prototype.render = function () {
+      if (this.state.hasError) {
+        var err = this.state.error;
+        var msg = (err && err.message) || String(err || "Ошибка рендеринга");
+        var self = this;
+        return h("div", { className: "sbf-root" },
+          h("div", { className: "sbf-head" },
+            h("span", { className: "sbf-head-label" }, "Сессии")),
+          h("div", { className: "sbf-note", style: { margin: "8px" } },
+            h("span", null, "Сайдбар: " + msg),
+            h("button", {
+              type: "button",
+              className: "sbf-mini-btn",
+              title: "Повторить",
+              onClick: function () { self.setState({ hasError: false, error: null }); },
+            }, "↻")));
+      }
+      return this.props.children;
+    };
+
+    function SafeSidebarFeed(props) {
+      return h(SidebarErrorBoundary, null, h(SidebarFeed, props));
     }
 
     /* ------------------------------------------------------------ css */
@@ -971,7 +1138,7 @@ window.__ModuleLoader__.load({
                 };
               },
             },
-            SidebarFeed,
+            SafeSidebarFeed,
           );
         });
       }

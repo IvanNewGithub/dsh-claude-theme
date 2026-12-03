@@ -2548,9 +2548,9 @@ window.__ModuleLoader__.load({
 				h("path", {
 					d: "M2.5 4.25 6 7.75l3.5-3.5",
 					stroke: "currentColor",
-					"stroke-width": "1.4",
-					"stroke-linecap": "round",
-					"stroke-linejoin": "round",
+					strokeWidth: "1.4",
+					strokeLinecap: "round",
+					strokeLinejoin: "round",
 				}),
 			);
 		}
@@ -2736,16 +2736,16 @@ window.__ModuleLoader__.load({
 			var prefs = usePrefs();
 			var wide = props && props.wide;
 
+			var openState = React.useState(false);
+			var open = openState[0], setOpen = openState[1];
+			var btnRef = React.useRef(null);
+
 			/* The row is pure decoration, so it can be switched off entirely
 			 * (the toggle lives on the skin plugin's Claude-X page). Returning
 			 * null removes the slot occupant rather than hiding it: nothing is
 			 * rendered, nothing is clickable, and the data stays intact for
 			 * when it is turned back on. */
 			if (prefs.showProfile === false) return null;
-
-			var openState = React.useState(false);
-			var open = openState[0], setOpen = openState[1];
-			var btnRef = React.useRef(null);
 
 			/* The editor is a SIBLING of the trigger, never its child.
 			 *
