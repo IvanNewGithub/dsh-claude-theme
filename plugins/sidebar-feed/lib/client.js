@@ -886,7 +886,7 @@ window.__ModuleLoader__.load({
     var CSS = [
       /* warm canvas, opaque — no macOS vibrancy bleed-through */
       SC + "{--sbf-card-bg:#F4F1EA;background:#F4F1EA !important;background-color:#F4F1EA !important;opacity:1 !important;filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;-webkit-mask-image:none;mask-image:none}",
-      SC + ">[class*=\"_root\"]{background:#F4F1EA !important;backdrop-filter:none;-webkit-backdrop-filter:none}",
+      SC + ">[class*=\"_root\"]," + SC + ">[data-slot=\"sidebar\"]>[class*=\"_root\"]," + SC + ">[data-slot=\"sidebar\"]>[data-slot-children]>[class*=\"_root\"]{background:#F4F1EA !important;backdrop-filter:none;-webkit-backdrop-filter:none}",
       SC + " [class*=\"scrollRegion\"]," + SC + " [class*=\"scrollArea\"]," + SC + " [class*=\"regionArea\"]," + SC + " [class*=\"topStrip\"]," + SC + " [class*=\"logoRow\"]," + SC + " [class*=\"footer\"]{background:#F4F1EA;backdrop-filter:none;-webkit-backdrop-filter:none}",
       /* an accent :focus-within ring around the column leaves a stray 1-2px
          line on the far left edge whenever a sidebar control has focus */
