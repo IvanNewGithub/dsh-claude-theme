@@ -34,13 +34,13 @@ body {
 }
 
 /* Reading column: serif body text and headings, scoped to markdown content. */
-[data-markdown-variant] :is(p, li, blockquote, td) {
+:is([data-markdown-variant], [class*="_markdown"]) :is(p, li, blockquote, td) {
   font-family: var(--cl-serif);
   font-optical-sizing: auto;
   letter-spacing: 0;
 }
 
-[data-markdown-variant] :is(h1, h2, h3, h4) {
+:is([data-markdown-variant], [class*="_markdown"]) :is(h1, h2, h3, h4) {
   font-family: var(--cl-serif);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -91,4 +91,49 @@ body {
     flex: 0 0 272px !important;
     min-width: 272px !important;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Settings → Models: provider cards.
+ *
+ * Selectors verified against the installed 0.3.0-rc.4 bundle
+ * (ModelsSection.module.css: .rowCard/.rowHead/.rowIdentity/.rowName/
+ * .credentialDot/.rowActions/.secondaryButton/.dangerButton). Upstream keeps
+ * `.rowHead` as a no-wrap flex row: inside the two-column bento the Russian
+ * button labels («Редактировать», «Удалить») squeeze the name onto the same
+ * line ("OmniRouteРедактировать") and push the credential dot onto an orphan
+ * row. Let the head wrap, give the identity the full first row, pin the
+ * actions to the right of their own row, and wrap long names instead of
+ * letting them collide. `scripts/verify-models-layout.py` proves the rules
+ * are load-bearing: RED measurement without them, GREEN with them.
+ * ------------------------------------------------------------------------- */
+[class*="_rowCard"] > [class*="_rowHead"] {
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+[class*="_rowCard"] > [class*="_rowHead"] > [class*="_rowIdentity"] {
+  flex: 1 1 auto;
+}
+
+[class*="_rowCard"] > [class*="_rowHead"] [class*="_rowName"] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+[class*="_rowCard"] > [class*="_rowHead"] > [class*="_rowActions"] {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+[class*="_rowCard"] > [class*="_rowHead"] > [class*="_rowActions"]:empty {
+  display: none;
+}
+
+/* The two row controls read as one pair: «Удалить» keeps the same outline
+   weight as «Редактировать» instead of floating as bare red text. The alias
+   token flips with the palette, so dark mode stays balanced too. */
+[class*="_rowCard"] [class*="_rowActions"] > [class*="_dangerButton"] {
+  border: 0.5px solid var(--dsw-alias-border-l3);
 }
