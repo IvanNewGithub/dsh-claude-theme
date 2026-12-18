@@ -1,0 +1,1856 @@
+{
+ "startedAt": "20261218-210239",
+ "proxy": "http://127.0.0.1:53173",
+ "scenarios": {
+  "light-1800x987": {
+   "viewport": {
+    "width": 1800,
+    "height": 987
+   },
+   "documentScrollWidth": 1800,
+   "bodyScrollWidth": 1800,
+   "skinAttr": "claude",
+   "darkAttr": null,
+   "count": 6,
+   "overlapCount": 0,
+   "collisionCount": 0,
+   "buttonsHitPass": true,
+   "cards": [
+    {
+     "idx": 0,
+     "name": "DeepSeek Аккаунт",
+     "card": {
+      "left": 724,
+      "top": 215.5,
+      "right": 1001,
+      "bottom": 326.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 215.5
+     },
+     "head": {
+      "left": 739,
+      "top": 228.5,
+      "right": 986,
+      "bottom": 272.5,
+      "width": 247,
+      "height": 44,
+      "x": 739,
+      "y": 228.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 228.5,
+      "right": 986,
+      "bottom": 272.5,
+      "width": 247,
+      "height": 44,
+      "x": 739,
+      "y": 228.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 228.5,
+      "right": 866.46875,
+      "bottom": 250.5,
+      "width": 127.46875,
+      "height": 22,
+      "x": 739,
+      "y": 228.5
+     },
+     "status": {
+      "left": 739,
+      "top": 252.5,
+      "right": 859.796875,
+      "bottom": 272.5,
+      "width": 120.796875,
+      "height": 20,
+      "x": 739,
+      "y": 252.5
+     },
+     "statusText": "Вошёл в систему",
+     "credentialDot": {
+      "left": 739,
+      "top": 258.5,
+      "right": 747,
+      "bottom": 266.5,
+      "width": 8,
+      "height": 8,
+      "x": 739,
+      "y": 258.5
+     },
+     "actions": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+     },
+     "buttons": [],
+     "dotOnNameLine": false,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": false,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 1,
+     "name": "DeepSeek API",
+     "card": {
+      "left": 1011,
+      "top": 215.5,
+      "right": 1288,
+      "bottom": 326.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 215.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1273,
+      "bottom": 284.5,
+      "width": 247,
+      "height": 56,
+      "x": 1026,
+      "y": 228.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1273,
+      "bottom": 250.5,
+      "width": 247,
+      "height": 22,
+      "x": 1026,
+      "y": 228.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1120.34375,
+      "bottom": 250.5,
+      "width": 94.34375,
+      "height": 22,
+      "x": 1026,
+      "y": 228.5
+     },
+     "status": {
+      "left": 1126.34375,
+      "top": 230.5,
+      "right": 1265.203125,
+      "bottom": 248.5,
+      "width": 138.859375,
+      "height": 18,
+      "x": 1126.34375,
+      "y": 230.5
+     },
+     "statusText": "Ключ API отсутствует",
+     "credentialDot": {
+      "left": 1126.34375,
+      "top": 235.5,
+      "right": 1134.34375,
+      "bottom": 243.5,
+      "width": 8,
+      "height": 8,
+      "x": 1126.34375,
+      "y": 235.5
+     },
+     "actions": {
+      "left": 1162.609375,
+      "top": 256.5,
+      "right": 1273,
+      "bottom": 284.5,
+      "width": 110.390625,
+      "height": 28,
+      "x": 1162.609375,
+      "y": 256.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать DeepSeek API (deepseek-official)",
+       "rect": {
+        "left": 1162.609375,
+        "top": 256.5,
+        "right": 1273,
+        "bottom": 284.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1162.609375,
+        "y": 256.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 2,
+     "name": "OmniRoute",
+     "card": {
+      "left": 724,
+      "top": 336.5,
+      "right": 1001,
+      "bottom": 447.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 336.5
+     },
+     "head": {
+      "left": 739,
+      "top": 349.5,
+      "right": 986,
+      "bottom": 405.5,
+      "width": 247,
+      "height": 56,
+      "x": 739,
+      "y": 349.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 349.5,
+      "right": 986,
+      "bottom": 371.5,
+      "width": 247,
+      "height": 22,
+      "x": 739,
+      "y": 349.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 349.5,
+      "right": 814.765625,
+      "bottom": 371.5,
+      "width": 75.765625,
+      "height": 22,
+      "x": 739,
+      "y": 349.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 820.765625,
+      "top": 356.5,
+      "right": 828.765625,
+      "bottom": 364.5,
+      "width": 8,
+      "height": 8,
+      "x": 820.765625,
+      "y": 356.5
+     },
+     "actions": {
+      "left": 801.984375,
+      "top": 377.5,
+      "right": 986,
+      "bottom": 405.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 801.984375,
+      "y": 377.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 801.984375,
+        "top": 377.5,
+        "right": 912.375,
+        "bottom": 405.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 801.984375,
+        "y": 377.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 916.375,
+        "top": 377.5,
+        "right": 986,
+        "bottom": 405.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 916.375,
+        "y": 377.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 3,
+     "name": "Unsloath",
+     "card": {
+      "left": 1011,
+      "top": 336.5,
+      "right": 1288,
+      "bottom": 447.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 336.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1273,
+      "bottom": 405.5,
+      "width": 247,
+      "height": 56,
+      "x": 1026,
+      "y": 349.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1273,
+      "bottom": 371.5,
+      "width": 247,
+      "height": 22,
+      "x": 1026,
+      "y": 349.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1085.671875,
+      "bottom": 371.5,
+      "width": 59.671875,
+      "height": 22,
+      "x": 1026,
+      "y": 349.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 1091.671875,
+      "top": 356.5,
+      "right": 1099.671875,
+      "bottom": 364.5,
+      "width": 8,
+      "height": 8,
+      "x": 1091.671875,
+      "y": 356.5
+     },
+     "actions": {
+      "left": 1088.984375,
+      "top": 377.5,
+      "right": 1273,
+      "bottom": 405.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 1088.984375,
+      "y": 377.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Unsloath (unsloth)",
+       "rect": {
+        "left": 1088.984375,
+        "top": 377.5,
+        "right": 1199.375,
+        "bottom": 405.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1088.984375,
+        "y": 377.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Unsloath (unsloth)",
+       "rect": {
+        "left": 1203.375,
+        "top": 377.5,
+        "right": 1273,
+        "bottom": 405.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 1203.375,
+        "y": 377.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 4,
+     "name": "Magnitude",
+     "card": {
+      "left": 724,
+      "top": 457.5,
+      "right": 1001,
+      "bottom": 568.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 457.5
+     },
+     "head": {
+      "left": 739,
+      "top": 470.5,
+      "right": 986,
+      "bottom": 526.5,
+      "width": 247,
+      "height": 56,
+      "x": 739,
+      "y": 470.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 470.5,
+      "right": 986,
+      "bottom": 492.5,
+      "width": 247,
+      "height": 22,
+      "x": 739,
+      "y": 470.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 470.5,
+      "right": 811.484375,
+      "bottom": 492.5,
+      "width": 72.484375,
+      "height": 22,
+      "x": 739,
+      "y": 470.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 817.484375,
+      "top": 477.5,
+      "right": 825.484375,
+      "bottom": 485.5,
+      "width": 8,
+      "height": 8,
+      "x": 817.484375,
+      "y": 477.5
+     },
+     "actions": {
+      "left": 801.984375,
+      "top": 498.5,
+      "right": 986,
+      "bottom": 526.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 801.984375,
+      "y": 498.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Magnitude (magnitude)",
+       "rect": {
+        "left": 801.984375,
+        "top": 498.5,
+        "right": 912.375,
+        "bottom": 526.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 801.984375,
+        "y": 498.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Magnitude (magnitude)",
+       "rect": {
+        "left": 916.375,
+        "top": 498.5,
+        "right": 986,
+        "bottom": 526.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 916.375,
+        "y": 498.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 5,
+     "name": "Antigravity",
+     "card": {
+      "left": 1011,
+      "top": 457.5,
+      "right": 1288,
+      "bottom": 568.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 457.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 470.5,
+      "right": 1273,
+      "bottom": 498.5,
+      "width": 247,
+      "height": 28,
+      "x": 1026,
+      "y": 470.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 473.5,
+      "right": 1152.609375,
+      "bottom": 495.5,
+      "width": 126.609375,
+      "height": 22,
+      "x": 1026,
+      "y": 473.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 473.5,
+      "right": 1100.75,
+      "bottom": 495.5,
+      "width": 74.75,
+      "height": 22,
+      "x": 1026,
+      "y": 473.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": null,
+     "actions": {
+      "left": 1162.609375,
+      "top": 470.5,
+      "right": 1273,
+      "bottom": 498.5,
+      "width": 110.390625,
+      "height": 28,
+      "x": 1162.609375,
+      "y": 470.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Antigravity (antigravity)",
+       "rect": {
+        "left": 1162.609375,
+        "top": 470.5,
+        "right": 1273,
+        "bottom": 498.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1162.609375,
+        "y": 470.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": null,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    }
+   ],
+   "file": "verify-20261218-210239-light-1800x987.json",
+   "screenshot": "verify-20261218-210239-light-1800x987.png"
+  },
+  "dark-1800x987": {
+   "viewport": {
+    "width": 1800,
+    "height": 987
+   },
+   "documentScrollWidth": 1800,
+   "bodyScrollWidth": 1800,
+   "skinAttr": "claude",
+   "darkAttr": "",
+   "count": 6,
+   "overlapCount": 0,
+   "collisionCount": 0,
+   "buttonsHitPass": true,
+   "cards": [
+    {
+     "idx": 0,
+     "name": "DeepSeek Аккаунт",
+     "card": {
+      "left": 724,
+      "top": 215.5,
+      "right": 1001,
+      "bottom": 326.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 215.5
+     },
+     "head": {
+      "left": 739,
+      "top": 228.5,
+      "right": 986,
+      "bottom": 272.5,
+      "width": 247,
+      "height": 44,
+      "x": 739,
+      "y": 228.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 228.5,
+      "right": 986,
+      "bottom": 272.5,
+      "width": 247,
+      "height": 44,
+      "x": 739,
+      "y": 228.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 228.5,
+      "right": 866.46875,
+      "bottom": 250.5,
+      "width": 127.46875,
+      "height": 22,
+      "x": 739,
+      "y": 228.5
+     },
+     "status": {
+      "left": 739,
+      "top": 252.5,
+      "right": 859.796875,
+      "bottom": 272.5,
+      "width": 120.796875,
+      "height": 20,
+      "x": 739,
+      "y": 252.5
+     },
+     "statusText": "Вошёл в систему",
+     "credentialDot": {
+      "left": 739,
+      "top": 258.5,
+      "right": 747,
+      "bottom": 266.5,
+      "width": 8,
+      "height": 8,
+      "x": 739,
+      "y": 258.5
+     },
+     "actions": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+     },
+     "buttons": [],
+     "dotOnNameLine": false,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": false,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 1,
+     "name": "DeepSeek API",
+     "card": {
+      "left": 1011,
+      "top": 215.5,
+      "right": 1288,
+      "bottom": 326.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 215.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1273,
+      "bottom": 284.5,
+      "width": 247,
+      "height": 56,
+      "x": 1026,
+      "y": 228.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1273,
+      "bottom": 250.5,
+      "width": 247,
+      "height": 22,
+      "x": 1026,
+      "y": 228.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 228.5,
+      "right": 1120.34375,
+      "bottom": 250.5,
+      "width": 94.34375,
+      "height": 22,
+      "x": 1026,
+      "y": 228.5
+     },
+     "status": {
+      "left": 1126.34375,
+      "top": 230.5,
+      "right": 1265.203125,
+      "bottom": 248.5,
+      "width": 138.859375,
+      "height": 18,
+      "x": 1126.34375,
+      "y": 230.5
+     },
+     "statusText": "Ключ API отсутствует",
+     "credentialDot": {
+      "left": 1126.34375,
+      "top": 235.5,
+      "right": 1134.34375,
+      "bottom": 243.5,
+      "width": 8,
+      "height": 8,
+      "x": 1126.34375,
+      "y": 235.5
+     },
+     "actions": {
+      "left": 1162.609375,
+      "top": 256.5,
+      "right": 1273,
+      "bottom": 284.5,
+      "width": 110.390625,
+      "height": 28,
+      "x": 1162.609375,
+      "y": 256.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать DeepSeek API (deepseek-official)",
+       "rect": {
+        "left": 1162.609375,
+        "top": 256.5,
+        "right": 1273,
+        "bottom": 284.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1162.609375,
+        "y": 256.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 2,
+     "name": "OmniRoute",
+     "card": {
+      "left": 724,
+      "top": 336.5,
+      "right": 1001,
+      "bottom": 447.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 336.5
+     },
+     "head": {
+      "left": 739,
+      "top": 349.5,
+      "right": 986,
+      "bottom": 405.5,
+      "width": 247,
+      "height": 56,
+      "x": 739,
+      "y": 349.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 349.5,
+      "right": 986,
+      "bottom": 371.5,
+      "width": 247,
+      "height": 22,
+      "x": 739,
+      "y": 349.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 349.5,
+      "right": 814.765625,
+      "bottom": 371.5,
+      "width": 75.765625,
+      "height": 22,
+      "x": 739,
+      "y": 349.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 820.765625,
+      "top": 356.5,
+      "right": 828.765625,
+      "bottom": 364.5,
+      "width": 8,
+      "height": 8,
+      "x": 820.765625,
+      "y": 356.5
+     },
+     "actions": {
+      "left": 801.984375,
+      "top": 377.5,
+      "right": 986,
+      "bottom": 405.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 801.984375,
+      "y": 377.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 801.984375,
+        "top": 377.5,
+        "right": 912.375,
+        "bottom": 405.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 801.984375,
+        "y": 377.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 916.375,
+        "top": 377.5,
+        "right": 986,
+        "bottom": 405.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 916.375,
+        "y": 377.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 3,
+     "name": "Unsloath",
+     "card": {
+      "left": 1011,
+      "top": 336.5,
+      "right": 1288,
+      "bottom": 447.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 336.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1273,
+      "bottom": 405.5,
+      "width": 247,
+      "height": 56,
+      "x": 1026,
+      "y": 349.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1273,
+      "bottom": 371.5,
+      "width": 247,
+      "height": 22,
+      "x": 1026,
+      "y": 349.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 349.5,
+      "right": 1085.671875,
+      "bottom": 371.5,
+      "width": 59.671875,
+      "height": 22,
+      "x": 1026,
+      "y": 349.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 1091.671875,
+      "top": 356.5,
+      "right": 1099.671875,
+      "bottom": 364.5,
+      "width": 8,
+      "height": 8,
+      "x": 1091.671875,
+      "y": 356.5
+     },
+     "actions": {
+      "left": 1088.984375,
+      "top": 377.5,
+      "right": 1273,
+      "bottom": 405.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 1088.984375,
+      "y": 377.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Unsloath (unsloth)",
+       "rect": {
+        "left": 1088.984375,
+        "top": 377.5,
+        "right": 1199.375,
+        "bottom": 405.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1088.984375,
+        "y": 377.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Unsloath (unsloth)",
+       "rect": {
+        "left": 1203.375,
+        "top": 377.5,
+        "right": 1273,
+        "bottom": 405.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 1203.375,
+        "y": 377.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 4,
+     "name": "Magnitude",
+     "card": {
+      "left": 724,
+      "top": 457.5,
+      "right": 1001,
+      "bottom": 568.5,
+      "width": 277,
+      "height": 111,
+      "x": 724,
+      "y": 457.5
+     },
+     "head": {
+      "left": 739,
+      "top": 470.5,
+      "right": 986,
+      "bottom": 526.5,
+      "width": 247,
+      "height": 56,
+      "x": 739,
+      "y": 470.5
+     },
+     "identity": {
+      "left": 739,
+      "top": 470.5,
+      "right": 986,
+      "bottom": 492.5,
+      "width": 247,
+      "height": 22,
+      "x": 739,
+      "y": 470.5
+     },
+     "nameRect": {
+      "left": 739,
+      "top": 470.5,
+      "right": 811.484375,
+      "bottom": 492.5,
+      "width": 72.484375,
+      "height": 22,
+      "x": 739,
+      "y": 470.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 817.484375,
+      "top": 477.5,
+      "right": 825.484375,
+      "bottom": 485.5,
+      "width": 8,
+      "height": 8,
+      "x": 817.484375,
+      "y": 477.5
+     },
+     "actions": {
+      "left": 801.984375,
+      "top": 498.5,
+      "right": 986,
+      "bottom": 526.5,
+      "width": 184.015625,
+      "height": 28,
+      "x": 801.984375,
+      "y": 498.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Magnitude (magnitude)",
+       "rect": {
+        "left": 801.984375,
+        "top": 498.5,
+        "right": 912.375,
+        "bottom": 526.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 801.984375,
+        "y": 498.5
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Magnitude (magnitude)",
+       "rect": {
+        "left": 916.375,
+        "top": 498.5,
+        "right": 986,
+        "bottom": 526.5,
+        "width": 69.625,
+        "height": 28,
+        "x": 916.375,
+        "y": 498.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 5,
+     "name": "Antigravity",
+     "card": {
+      "left": 1011,
+      "top": 457.5,
+      "right": 1288,
+      "bottom": 568.5,
+      "width": 277,
+      "height": 111,
+      "x": 1011,
+      "y": 457.5
+     },
+     "head": {
+      "left": 1026,
+      "top": 470.5,
+      "right": 1273,
+      "bottom": 498.5,
+      "width": 247,
+      "height": 28,
+      "x": 1026,
+      "y": 470.5
+     },
+     "identity": {
+      "left": 1026,
+      "top": 473.5,
+      "right": 1152.609375,
+      "bottom": 495.5,
+      "width": 126.609375,
+      "height": 22,
+      "x": 1026,
+      "y": 473.5
+     },
+     "nameRect": {
+      "left": 1026,
+      "top": 473.5,
+      "right": 1100.75,
+      "bottom": 495.5,
+      "width": 74.75,
+      "height": 22,
+      "x": 1026,
+      "y": 473.5
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": null,
+     "actions": {
+      "left": 1162.609375,
+      "top": 470.5,
+      "right": 1273,
+      "bottom": 498.5,
+      "width": 110.390625,
+      "height": 28,
+      "x": 1162.609375,
+      "y": 470.5
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Antigravity (antigravity)",
+       "rect": {
+        "left": 1162.609375,
+        "top": 470.5,
+        "right": 1273,
+        "bottom": 498.5,
+        "width": 110.390625,
+        "height": 28,
+        "x": 1162.609375,
+        "y": 470.5
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": null,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    }
+   ],
+   "file": "verify-20261218-210239-dark-1800x987.json",
+   "screenshot": "verify-20261218-210239-dark-1800x987.png"
+  },
+  "light-390x987": {
+   "viewport": {
+    "width": 390,
+    "height": 987
+   },
+   "documentScrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "skinAttr": "claude",
+   "darkAttr": null,
+   "count": 6,
+   "overlapCount": 0,
+   "collisionCount": 0,
+   "buttonsHitPass": true,
+   "cards": [
+    {
+     "idx": 0,
+     "name": "DeepSeek Аккаунт",
+     "card": {
+      "left": 17,
+      "top": 204,
+      "right": 373,
+      "bottom": 287,
+      "width": 356,
+      "height": 83,
+      "x": 17,
+      "y": 204
+     },
+     "head": {
+      "left": 32,
+      "top": 217,
+      "right": 358,
+      "bottom": 245,
+      "width": 326,
+      "height": 28,
+      "x": 32,
+      "y": 217
+     },
+     "identity": {
+      "left": 32,
+      "top": 220,
+      "right": 358,
+      "bottom": 242,
+      "width": 326,
+      "height": 22,
+      "x": 32,
+      "y": 220
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 220,
+      "right": 159.46875,
+      "bottom": 242,
+      "width": 127.46875,
+      "height": 22,
+      "x": 32,
+      "y": 220
+     },
+     "status": {
+      "left": 165.46875,
+      "top": 221,
+      "right": 286.265625,
+      "bottom": 241,
+      "width": 120.796875,
+      "height": 20,
+      "x": 165.46875,
+      "y": 221
+     },
+     "statusText": "Вошёл в систему",
+     "credentialDot": {
+      "left": 165.46875,
+      "top": 227,
+      "right": 173.46875,
+      "bottom": 235,
+      "width": 8,
+      "height": 8,
+      "x": 165.46875,
+      "y": 227
+     },
+     "actions": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+     },
+     "buttons": [],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": false,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 1,
+     "name": "DeepSeek API",
+     "card": {
+      "left": 17,
+      "top": 297,
+      "right": 373,
+      "bottom": 408,
+      "width": 356,
+      "height": 111,
+      "x": 17,
+      "y": 297
+     },
+     "head": {
+      "left": 32,
+      "top": 310,
+      "right": 358,
+      "bottom": 366,
+      "width": 326,
+      "height": 56,
+      "x": 32,
+      "y": 310
+     },
+     "identity": {
+      "left": 32,
+      "top": 310,
+      "right": 358,
+      "bottom": 332,
+      "width": 326,
+      "height": 22,
+      "x": 32,
+      "y": 310
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 310,
+      "right": 126.34375,
+      "bottom": 332,
+      "width": 94.34375,
+      "height": 22,
+      "x": 32,
+      "y": 310
+     },
+     "status": {
+      "left": 132.34375,
+      "top": 312,
+      "right": 271.203125,
+      "bottom": 330,
+      "width": 138.859375,
+      "height": 18,
+      "x": 132.34375,
+      "y": 312
+     },
+     "statusText": "Ключ API отсутствует",
+     "credentialDot": {
+      "left": 132.34375,
+      "top": 317,
+      "right": 140.34375,
+      "bottom": 325,
+      "width": 8,
+      "height": 8,
+      "x": 132.34375,
+      "y": 317
+     },
+     "actions": {
+      "left": 247.609375,
+      "top": 338,
+      "right": 358,
+      "bottom": 366,
+      "width": 110.390625,
+      "height": 28,
+      "x": 247.609375,
+      "y": 338
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать DeepSeek API (deepseek-official)",
+       "rect": {
+        "left": 247.609375,
+        "top": 338,
+        "right": 358,
+        "bottom": 366,
+        "width": 110.390625,
+        "height": 28,
+        "x": 247.609375,
+        "y": 338
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 2,
+     "name": "OmniRoute",
+     "card": {
+      "left": 17,
+      "top": 418,
+      "right": 373,
+      "bottom": 501,
+      "width": 356,
+      "height": 83,
+      "x": 17,
+      "y": 418
+     },
+     "head": {
+      "left": 32,
+      "top": 431,
+      "right": 358,
+      "bottom": 459,
+      "width": 326,
+      "height": 28,
+      "x": 32,
+      "y": 431
+     },
+     "identity": {
+      "left": 32,
+      "top": 434,
+      "right": 163.984375,
+      "bottom": 456,
+      "width": 131.984375,
+      "height": 22,
+      "x": 32,
+      "y": 434
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 434,
+      "right": 107.765625,
+      "bottom": 456,
+      "width": 75.765625,
+      "height": 22,
+      "x": 32,
+      "y": 434
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 113.765625,
+      "top": 441,
+      "right": 121.765625,
+      "bottom": 449,
+      "width": 8,
+      "height": 8,
+      "x": 113.765625,
+      "y": 441
+     },
+     "actions": {
+      "left": 173.984375,
+      "top": 431,
+      "right": 358,
+      "bottom": 459,
+      "width": 184.015625,
+      "height": 28,
+      "x": 173.984375,
+      "y": 431
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 173.984375,
+        "top": 431,
+        "right": 284.375,
+        "bottom": 459,
+        "width": 110.390625,
+        "height": 28,
+        "x": 173.984375,
+        "y": 431
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить OmniRoute (omnirouterv3)",
+       "rect": {
+        "left": 288.375,
+        "top": 431,
+        "right": 358,
+        "bottom": 459,
+        "width": 69.625,
+        "height": 28,
+        "x": 288.375,
+        "y": 431
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 3,
+     "name": "Unsloath",
+     "card": {
+      "left": 17,
+      "top": 511,
+      "right": 373,
+      "bottom": 594,
+      "width": 356,
+      "height": 83,
+      "x": 17,
+      "y": 511
+     },
+     "head": {
+      "left": 32,
+      "top": 524,
+      "right": 358,
+      "bottom": 552,
+      "width": 326,
+      "height": 28,
+      "x": 32,
+      "y": 524
+     },
+     "identity": {
+      "left": 32,
+      "top": 527,
+      "right": 163.984375,
+      "bottom": 549,
+      "width": 131.984375,
+      "height": 22,
+      "x": 32,
+      "y": 527
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 527,
+      "right": 91.671875,
+      "bottom": 549,
+      "width": 59.671875,
+      "height": 22,
+      "x": 32,
+      "y": 527
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 97.671875,
+      "top": 534,
+      "right": 105.671875,
+      "bottom": 542,
+      "width": 8,
+      "height": 8,
+      "x": 97.671875,
+      "y": 534
+     },
+     "actions": {
+      "left": 173.984375,
+      "top": 524,
+      "right": 358,
+      "bottom": 552,
+      "width": 184.015625,
+      "height": 28,
+      "x": 173.984375,
+      "y": 524
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Unsloath (unsloth)",
+       "rect": {
+        "left": 173.984375,
+        "top": 524,
+        "right": 284.375,
+        "bottom": 552,
+        "width": 110.390625,
+        "height": 28,
+        "x": 173.984375,
+        "y": 524
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Unsloath (unsloth)",
+       "rect": {
+        "left": 288.375,
+        "top": 524,
+        "right": 358,
+        "bottom": 552,
+        "width": 69.625,
+        "height": 28,
+        "x": 288.375,
+        "y": 524
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 4,
+     "name": "Magnitude",
+     "card": {
+      "left": 17,
+      "top": 604,
+      "right": 373,
+      "bottom": 687,
+      "width": 356,
+      "height": 83,
+      "x": 17,
+      "y": 604
+     },
+     "head": {
+      "left": 32,
+      "top": 617,
+      "right": 358,
+      "bottom": 645,
+      "width": 326,
+      "height": 28,
+      "x": 32,
+      "y": 617
+     },
+     "identity": {
+      "left": 32,
+      "top": 620,
+      "right": 163.984375,
+      "bottom": 642,
+      "width": 131.984375,
+      "height": 22,
+      "x": 32,
+      "y": 620
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 620,
+      "right": 104.484375,
+      "bottom": 642,
+      "width": 72.484375,
+      "height": 22,
+      "x": 32,
+      "y": 620
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": {
+      "left": 110.484375,
+      "top": 627,
+      "right": 118.484375,
+      "bottom": 635,
+      "width": 8,
+      "height": 8,
+      "x": 110.484375,
+      "y": 627
+     },
+     "actions": {
+      "left": 173.984375,
+      "top": 617,
+      "right": 358,
+      "bottom": 645,
+      "width": 184.015625,
+      "height": 28,
+      "x": 173.984375,
+      "y": 617
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Magnitude (magnitude)",
+       "rect": {
+        "left": 173.984375,
+        "top": 617,
+        "right": 284.375,
+        "bottom": 645,
+        "width": 110.390625,
+        "height": 28,
+        "x": 173.984375,
+        "y": 617
+       },
+       "hitOk": true
+      },
+      {
+       "text": "Удалить",
+       "aria": "Удалить Magnitude (magnitude)",
+       "rect": {
+        "left": 288.375,
+        "top": 617,
+        "right": 358,
+        "bottom": 645,
+        "width": 69.625,
+        "height": 28,
+        "x": 288.375,
+        "y": 617
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": true,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    },
+    {
+     "idx": 5,
+     "name": "Antigravity",
+     "card": {
+      "left": 17,
+      "top": 697,
+      "right": 373,
+      "bottom": 751,
+      "width": 356,
+      "height": 54,
+      "x": 17,
+      "y": 697
+     },
+     "head": {
+      "left": 32,
+      "top": 710,
+      "right": 358,
+      "bottom": 738,
+      "width": 326,
+      "height": 28,
+      "x": 32,
+      "y": 710
+     },
+     "identity": {
+      "left": 32,
+      "top": 713,
+      "right": 237.609375,
+      "bottom": 735,
+      "width": 205.609375,
+      "height": 22,
+      "x": 32,
+      "y": 713
+     },
+     "nameRect": {
+      "left": 32,
+      "top": 713,
+      "right": 106.75,
+      "bottom": 735,
+      "width": 74.75,
+      "height": 22,
+      "x": 32,
+      "y": 713
+     },
+     "status": null,
+     "statusText": null,
+     "credentialDot": null,
+     "actions": {
+      "left": 247.609375,
+      "top": 710,
+      "right": 358,
+      "bottom": 738,
+      "width": 110.390625,
+      "height": 28,
+      "x": 247.609375,
+      "y": 710
+     },
+     "buttons": [
+      {
+       "text": "Редактировать",
+       "aria": "Редактировать Antigravity (antigravity)",
+       "rect": {
+        "left": 247.609375,
+        "top": 710,
+        "right": 358,
+        "bottom": 738,
+        "width": 110.390625,
+        "height": 28,
+        "x": 247.609375,
+        "y": 710
+       },
+       "hitOk": true
+      }
+     ],
+     "dotOnNameLine": null,
+     "actionsBelowIdentity": false,
+     "actionsInsideCard": true,
+     "overlaps": [],
+     "collisions": []
+    }
+   ],
+   "file": "verify-20261218-210239-light-390x987.json",
+   "screenshot": "verify-20261218-210239-light-390x987.png"
+  }
+ },
+ "checks": {
+  "redGreen": {
+   "greenCollisionCount": 0,
+   "redCollisionCount": 13,
+   "redCardsWithCollision": [
+    {
+     "name": "DeepSeek API",
+     "kinds": [
+      "orphaned-status-dot",
+      "overlap"
+     ]
+    },
+    {
+     "name": "OmniRoute",
+     "kinds": [
+      "name-glued-to-button",
+      "orphaned-status-dot",
+      "overlap"
+     ]
+    },
+    {
+     "name": "Unsloath",
+     "kinds": [
+      "name-glued-to-button",
+      "orphaned-status-dot"
+     ]
+    },
+    {
+     "name": "Magnitude",
+     "kinds": [
+      "name-glued-to-button",
+      "orphaned-status-dot",
+      "overlap"
+     ]
+    }
+   ],
+   "greenCardsWithCollision": []
+  },
+  "clicks": {
+   "target": "OmniRoute",
+   "editOpened": true,
+   "editCancelled": true,
+   "deleteDialogOpened": true,
+   "deleteDialogText": "Удалить OmniRoute (omnirouterv3)?\n\nУдаление OmniRoute (omnirouterv3) удаляет его конфигурацию и сохраненный ключ API.\n\nОтмена\nУдалить OmniRoute (omnirouterv3)",
+   "deleteCancelled": true,
+   "providerCountBefore": 6,
+   "providerCountAfter": 6
+  },
+  "longName": {
+   "collisionCount": 0,
+   "collisions": []
+  },
+  "tabs": [
+   {
+    "tab": "Аккаунт",
+    "found": true,
+    "screenshot": "verify-20261218-210239-tab-Аккаунт.png",
+    "bodyScrollWidth": 1800,
+    "viewport": 1800,
+    "overflow": false
+   },
+   {
+    "tab": "Общие",
+    "found": true,
+    "screenshot": "verify-20261218-210239-tab-Общие.png",
+    "bodyScrollWidth": 1800,
+    "viewport": 1800,
+    "overflow": false
+   },
+   {
+    "tab": "Настройки агента",
+    "found": true,
+    "screenshot": "verify-20261218-210239-tab-Настройки-агента.png",
+    "bodyScrollWidth": 1800,
+    "viewport": 1800,
+    "overflow": false
+   },
+   {
+    "tab": "Antigravity",
+    "found": true,
+    "screenshot": "verify-20261218-210239-tab-Antigravity.png",
+    "bodyScrollWidth": 1800,
+    "viewport": 1800,
+    "overflow": false
+   },
+   {
+    "tab": "Claude-X",
+    "found": true,
+    "screenshot": "verify-20261218-210239-tab-Claude-X.png",
+    "bodyScrollWidth": 1800,
+    "viewport": 1800,
+    "overflow": false
+   }
+  ]
+ },
+ "darkToggle": "attribute-injected",
+ "failures": [],
+ "ok": true
+}

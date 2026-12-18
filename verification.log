@@ -1,0 +1,67 @@
+NODE_ENV=development
+react=18.3.1 react-dom=18.3.1
+SidebarFeed: loading /Users/ivannazarov/Projects/dsh/plugins/claude-theme/plugins/sidebar-feed/lib/client.js
+SidebarFeed render wide=true completed
+SidebarFeed render wide=false completed
+SidebarFeed render wide=true completed
+SidebarFeed render wide=false completed
+SidebarFeed render wide=true completed
+SidebarFeed render without useWorkspaces completed
+SidebarFeed render with useWorkspaces restored completed
+ProfileRow: loading /Users/ivannazarov/Projects/dsh/plugins/claude-theme/brand-plugin/lib/client.js
+ProfileRow render showProfile=true completed
+ProfileRow toggle showProfile=false completed
+ProfileRow toggle showProfile=true completed
+console.error/warn events: 0
+PASS: no React #300/#310, hook-order warnings, or SidebarErrorBoundary fallback
+
+--- static checks ---
+PASS node --check plugins/sidebar-feed/lib/client.js
+PASS node --check brand-plugin/lib/client.js
+PASS node --check live sidebar-feed client.js
+PASS node --check live brand-plugin client.js
+PASS git diff --check
+
+--- sha256 sync proof ---
+18c7b018e96fce400778ce5eec8cfac3b37a448e9e116b132355041754e150b7  plugins/sidebar-feed/lib/client.js
+18c7b018e96fce400778ce5eec8cfac3b37a448e9e116b132355041754e150b7  /Users/ivannazarov/Projects/dsh/plugins/claude-theme/plugins/sidebar-feed/lib/client.js
+63ba52bb66cddcb3659af7b7769aaf956b275988e0b09c427a1152570e562493  brand-plugin/lib/client.js
+63ba52bb66cddcb3659af7b7769aaf956b275988e0b09c427a1152570e562493  /Users/ivannazarov/Projects/dsh/plugins/claude-theme/brand-plugin/lib/client.js
+
+--- red proof ---
+Pre-fix backup harness exit: 1 with Rendered fewer hooks than expected in both SidebarFeed and ProfileRow; see backup/verification-red.log
+
+--- scout report ---
+backup/scout-report.md
+
+--- browser smoke attempt ---
+Chrome DevTools MCP could open a browser, unlike the earlier Playwright MCP startup failure
+(PWTEST_SOCKETS_DIR socket path too long), but direct navigation to http://127.0.0.1:52507
+returned the shell authentication page: "dsh web authentication required; reopen the URL printed by dsh web."
+No React #300/#310 console error was observed on that authentication shell. The authenticated
+in-app sidebar smoke remains unverified because the running DSH/Electron process must not be
+killed/restarted and no authenticated GUI URL was available to the browser automation session.
+--- 2026-12-18T17:02:17Z sync shasum proof (repo vs dsh-030 seed vs live skins) ---
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba claude/patches.css
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/patches.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94 claude/skin.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94 /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/skin.css
+a62b74db5c867e9ce51d9c1f395ce902b69313b783c500bfb279e56117d4ce4a claude/patches.base.css
+a62b74db5c867e9ce51d9c1f395ce902b69313b783c500bfb279e56117d4ce4a /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/patches.base.css
+d0a50739751841df705238264cd71edad89db2a8146cf8ced313d50140b8413c plugins/skin/lib/index.js
+d0a50739751841df705238264cd71edad89db2a8146cf8ced313d50140b8413c /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/plugins/skin/lib/index.js
+553a0297ecbc51ae7b87c3879a509dd5c0c1b9f728e3817d80d89d47b736d65f plugins/skin/test/apply.test.js
+553a0297ecbc51ae7b87c3879a509dd5c0c1b9f728e3817d80d89d47b736d65f /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/plugins/skin/test/apply.test.js
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba claude/patches.css
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba /Users/ivannazarov/.dsh/skins/claude/patches.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94 claude/skin.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94 /Users/ivannazarov/.dsh/skins/claude/skin.css
+1b75c8ee81a05fa77331366e9602b82072bb5223593c928a6488dfe6fd023f1b claude/assets/fonts/anthropic-sans-normal.woff2
+1b75c8ee81a05fa77331366e9602b82072bb5223593c928a6488dfe6fd023f1b /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/assets/fonts/anthropic-sans-normal.woff2
+1b75c8ee81a05fa77331366e9602b82072bb5223593c928a6488dfe6fd023f1b /Users/ivannazarov/.dsh/skins/claude/assets/fonts/anthropic-sans-normal.woff2
+e96fe97bb7ba2190a9a227d27380e0c79894408bfc6acea5a511774d93a16f69 claude/assets/fonts/anthropic-serif-normal.woff2
+e96fe97bb7ba2190a9a227d27380e0c79894408bfc6acea5a511774d93a16f69 /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/assets/fonts/anthropic-serif-normal.woff2
+e96fe97bb7ba2190a9a227d27380e0c79894408bfc6acea5a511774d93a16f69 /Users/ivannazarov/.dsh/skins/claude/assets/fonts/anthropic-serif-normal.woff2
+49b8b95c950b0bee7ecdf68cda9dd6908e980283c50dc570c401de1e683a22e5 claude/assets/fonts/anthropic-mono-normal.woff2
+49b8b95c950b0bee7ecdf68cda9dd6908e980283c50dc570c401de1e683a22e5 /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/assets/fonts/anthropic-mono-normal.woff2
+49b8b95c950b0bee7ecdf68cda9dd6908e980283c50dc570c401de1e683a22e5 /Users/ivannazarov/.dsh/skins/claude/assets/fonts/anthropic-mono-normal.woff2
