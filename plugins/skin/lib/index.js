@@ -119,10 +119,12 @@ const SEED_FILES = [
   "skin.css",
   "patches.css",
   "LICENSE",
-  "assets/fonts/newsreader-normal.woff2",
-  "assets/fonts/newsreader-italic.woff2",
-  "assets/fonts/inter-normal.woff2",
-  "assets/fonts/jetbrains-mono-normal.woff2",
+  "assets/fonts/anthropic-sans-normal.woff2",
+  "assets/fonts/anthropic-sans-italic.woff2",
+  "assets/fonts/anthropic-serif-normal.woff2",
+  "assets/fonts/anthropic-serif-italic.woff2",
+  "assets/fonts/anthropic-mono-normal.woff2",
+  "assets/fonts/anthropic-mono-italic.woff2",
 ];
 
 /**
@@ -373,9 +375,13 @@ export function apply(ctx) {
     if (css === null || css.includes("</style")) return;
     // Desktop shells collect injection rows without ever running the tapIndex
     // transforms, so the html[data-dsh-skin] scope attribute only lands in the
-    // HTTP-served index. Rewriting the scope to `html` keeps every selector
-    // valid on both paths; only the active skin is injected either way.
+    // HTTP-served index. Wrapping with `:is(html, html[data-dsh-skin="<id>"])`
+    // keeps every selector valid on both paths while retaining (0,1,1)
+    // specificity so body token overrides beat `html[data-platform='darwin'] body`.
     const id = activeSkin();
-    table.push({ kind: "style", text: id ? css.replaceAll(`html[data-dsh-skin="${id}"]`, "html") : css });
+    table.push({
+      kind: "style",
+      text: id ? css.replaceAll(`html[data-dsh-skin="${id}"]`, `:is(html, html[data-dsh-skin="${id}"])`) : css,
+    });
   });
 }

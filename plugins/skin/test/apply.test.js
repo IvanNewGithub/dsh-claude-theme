@@ -150,23 +150,25 @@ test("the served document carries both the scoped stylesheet and the attribute",
   // The attribute the scoped selectors hang off.
   assert.match(served, /<html[^>]*\sdata-dsh-skin="[a-z0-9-]+"/, "the <html> tag must carry the active skin id");
 
-  // The stylesheet, scoped to that same id.
+  // The stylesheet, scoped to that same id (with `:is(html, ...)` so desktop
+  // shells without tapIndex still match while keeping (0,1,2) specificity).
   const id = /data-dsh-skin="([a-z0-9-]+)"/.exec(served)[1];
+  const scope = `:is(html, html[data-dsh-skin="${id}"])`;
   assert.ok(served.includes(`<style>`), "a stylesheet must be injected");
   assert.ok(
-    served.includes(`html[data-dsh-skin="${id}"] body`),
+    served.includes(`${scope} body`),
     "the light palette must be present as a body descendant of the scope",
   );
 
   // The official theme's own token block must not be the last word: the skin's
   // body clone has to appear inside the head.
-  const skinRule = served.indexOf(`html[data-dsh-skin="${id}"] body {`);
+  const skinRule = served.indexOf(`${scope} body {`);
   assert.ok(skinRule !== -1);
   assert.ok(!served.slice(0, skinRule).includes("</head>"), "the stylesheet must land inside <head>");
 
   // A root selector surviving unscoped means the transform was skipped.
   const styleText = /<style>([\s\S]*?)<\/style>/.exec(served)[1];
-  const withoutScope = styleText.split(`html[data-dsh-skin="${id}"]`).join("");
+  const withoutScope = styleText.split(scope).join("");
   assert.ok(!/(^|[\n}])\s*:root\s*[,{]/.test(withoutScope), "no bare :root selector may reach the page");
 
   // The injected style must not terminate its own element.
@@ -224,7 +226,7 @@ test("activation seeds the repository skin into an empty home", () => {
   const seeded = seedBundledSkin(join(home, "skins"));
   assert.ok(seeded !== null, "the repository skin must be present in this checkout");
 
-  for (const rel of ["skin.json", "skin.css", "patches.css", "assets/fonts/inter-normal.woff2"]) {
+  for (const rel of ["skin.json", "skin.css", "patches.css", "assets/fonts/anthropic-sans-normal.woff2"]) {
     assert.ok(existsSync(join(seeded, rel)), `${rel} must be seeded`);
   }
 
