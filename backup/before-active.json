@@ -1,0 +1,360 @@
+{
+  "measure": {
+    "errors": [],
+    "items": [
+      {
+        "label": "Плагины",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 20,
+          "y": 215,
+          "width": 240,
+          "height": 32,
+          "top": 215,
+          "right": 260,
+          "bottom": 247,
+          "left": 20
+        },
+        "rowRect": {
+          "x": 20,
+          "y": 215,
+          "width": 240,
+          "height": 32,
+          "top": 215,
+          "right": 260,
+          "bottom": 247,
+          "left": 20
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 57,
+        "titleClient": 57,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Plugin Market",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 20,
+          "y": 257,
+          "width": 119.5,
+          "height": 28,
+          "top": 257,
+          "right": 139.5,
+          "bottom": 285,
+          "left": 20
+        },
+        "rowRect": {
+          "x": 21,
+          "y": 258,
+          "width": 118.5,
+          "height": 26,
+          "top": 258,
+          "right": 139.5,
+          "bottom": 284,
+          "left": 21
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": 0,
+        "titleClient": 0,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Суперагент",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 20,
+          "y": 145,
+          "width": 240,
+          "height": 32,
+          "top": 145,
+          "right": 260,
+          "bottom": 177,
+          "left": 20
+        },
+        "rowRect": {
+          "x": 20,
+          "y": 145,
+          "width": 240,
+          "height": 32,
+          "top": 145,
+          "right": 260,
+          "bottom": 177,
+          "left": 20
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 76,
+        "titleClient": 76,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Задачи автоматизации",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 20,
+          "y": 180,
+          "width": 240,
+          "height": 32,
+          "top": 180,
+          "right": 260,
+          "bottom": 212,
+          "left": 20
+        },
+        "rowRect": {
+          "x": 20,
+          "y": 180,
+          "width": 240,
+          "height": 32,
+          "top": 180,
+          "right": 260,
+          "bottom": 212,
+          "left": 20
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 148,
+        "titleClient": 148,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Доска",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide zxx42G_panelEntryActive",
+        "rect": {
+          "x": 20,
+          "y": 110,
+          "width": 240,
+          "height": 32,
+          "top": 110,
+          "right": 260,
+          "bottom": 142,
+          "left": 20
+        },
+        "rowRect": {
+          "x": 20,
+          "y": 110,
+          "width": 240,
+          "height": 32,
+          "top": 110,
+          "right": 260,
+          "bottom": 142,
+          "left": 20
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 40,
+        "titleClient": 40,
+        "iconVisible": true,
+        "active": true,
+        "activeDot": {
+          "w": "6px",
+          "h": "6px",
+          "bg": "rgb(217, 119, 87)",
+          "radius": "50%"
+        }
+      },
+      {
+        "label": "Ещё",
+        "cls": "EayMpa_root zxx42G_moreAnchor",
+        "rect": {
+          "x": 139.5,
+          "y": 257,
+          "width": 120.5,
+          "height": 28,
+          "top": 257,
+          "right": 260,
+          "bottom": 285,
+          "left": 139.5
+        },
+        "rowRect": {
+          "x": 140.5,
+          "y": 258,
+          "width": 118.5,
+          "height": 26,
+          "top": 258,
+          "right": 259,
+          "bottom": 284,
+          "left": 140.5
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": 0,
+        "titleClient": 0,
+        "iconVisible": true,
+        "active": false
+      }
+    ],
+    "overlaps": [],
+    "truncations": [],
+    "hitFailures": [],
+    "listRect": {
+      "x": 8,
+      "y": 108,
+      "width": 264,
+      "height": 188,
+      "top": 108,
+      "right": 272,
+      "bottom": 296,
+      "left": 8
+    },
+    "dark": false,
+    "collapsed": false
+  },
+  "geom": {
+    "errors": [],
+    "newSession": {
+      "x": 24,
+      "y": 46,
+      "width": 232,
+      "height": 34,
+      "top": 46,
+      "right": 256,
+      "bottom": 80,
+      "left": 24
+    },
+    "nav": {
+      "x": 8,
+      "y": 108,
+      "width": 264,
+      "height": 188,
+      "top": 108,
+      "right": 272,
+      "bottom": 296,
+      "left": 8
+    },
+    "axisDeltaLeft": -16,
+    "axisDeltaRight": 16,
+    "topGap": 28,
+    "newSessionBorder": "1px solid rgba(20, 20, 19, 0.14)",
+    "newSessionRadius": "8px",
+    "parentChain": [
+      {
+        "cls": "zxx42G_scrollArea",
+        "padding": "0px",
+        "margin": "0px -6px 0px -4px",
+        "top": 100
+      },
+      {
+        "cls": "zxx42G_scrollRegion",
+        "padding": "0px",
+        "margin": "4px 0px 0px",
+        "top": 100
+      },
+      {
+        "cls": "zxx42G_root",
+        "padding": "6px 8px",
+        "margin": "0px",
+        "top": 0
+      },
+      {
+        "cls": "",
+        "padding": "0px",
+        "margin": "0px",
+        "top": 0
+      }
+    ],
+    "navStyle": {
+      "margin": "0px 0px 2px",
+      "padding": "2px 12px 10px",
+      "border": "",
+      "radius": "0px",
+      "background": "rgba(0, 0, 0, 0)",
+      "overflow": "visible"
+    },
+    "pm": {
+      "name": "plugin-market",
+      "cell": {
+        "x": 20,
+        "y": 257,
+        "width": 119.5,
+        "height": 28,
+        "top": 257,
+        "right": 139.5,
+        "bottom": 285,
+        "left": 20
+      },
+      "row": {
+        "x": 21,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 139.5,
+        "bottom": 284,
+        "left": 21
+      },
+      "cellCx": 79.8,
+      "contentCx": 80.3,
+      "centerDelta": 0.5,
+      "justify": "center",
+      "padding": "0px",
+      "gap": "0px",
+      "trailingMarginLeft": "72.5px",
+      "trailingDisplay": "flex",
+      "label": {
+        "visible": false,
+        "width": 0,
+        "text": "none",
+        "fontSize": "13px",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "overflows": false
+      },
+      "cellHeight": 28
+    },
+    "more": {
+      "name": "more",
+      "cell": {
+        "x": 139.5,
+        "y": 257,
+        "width": 120.5,
+        "height": 28,
+        "top": 257,
+        "right": 260,
+        "bottom": 285,
+        "left": 139.5
+      },
+      "row": {
+        "x": 140.5,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 259,
+        "bottom": 284,
+        "left": 140.5
+      },
+      "cellCx": 199.8,
+      "contentCx": 199.8,
+      "centerDelta": 0,
+      "justify": "center",
+      "padding": "0px",
+      "gap": "0px",
+      "trailingMarginLeft": null,
+      "trailingDisplay": null,
+      "label": {
+        "visible": false,
+        "width": 0,
+        "text": "none",
+        "fontSize": "14px",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "overflows": false
+      },
+      "cellHeight": 28
+    },
+    "pmBorder": {
+      "top": "1px",
+      "left": "1px"
+    },
+    "moreBorder": {
+      "top": "1px",
+      "left": "1px"
+    }
+  }
+}

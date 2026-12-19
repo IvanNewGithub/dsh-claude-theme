@@ -1,0 +1,283 @@
+{
+  "errors": [],
+  "sidebarClass": "BwvBFW_sidebarCol",
+  "sidebarRect": {
+    "x": 0,
+    "y": 0,
+    "width": 280,
+    "height": 900,
+    "top": 0,
+    "right": 280,
+    "bottom": 900,
+    "left": 0
+  },
+  "navItems": [
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Плагины",
+      "ariaLabel": "Плагины",
+      "title": null,
+      "rect": {
+        "x": 20,
+        "y": 215,
+        "width": 240,
+        "height": 32,
+        "top": 215,
+        "right": 260,
+        "bottom": 247,
+        "left": 20
+      },
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "13px"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Plugin Market",
+      "ariaLabel": "Plugin Market",
+      "title": null,
+      "rect": {
+        "x": 21,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 139.5,
+        "bottom": 284,
+        "left": 21
+      },
+      "scrollWidth": 119,
+      "clientWidth": 119,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "13px"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Суперагент",
+      "ariaLabel": "Суперагент",
+      "title": null,
+      "rect": {
+        "x": 20,
+        "y": 145,
+        "width": 240,
+        "height": 32,
+        "top": 145,
+        "right": 260,
+        "bottom": 177,
+        "left": 20
+      },
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "13px"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Задачи автоматизации",
+      "ariaLabel": "Задачи автоматизации",
+      "title": null,
+      "rect": {
+        "x": 20,
+        "y": 180,
+        "width": 240,
+        "height": 32,
+        "top": 180,
+        "right": 260,
+        "bottom": 212,
+        "left": 20
+      },
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "13px"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Доска",
+      "ariaLabel": "Доска",
+      "title": null,
+      "rect": {
+        "x": 20,
+        "y": 110,
+        "width": 240,
+        "height": 32,
+        "top": 110,
+        "right": 260,
+        "bottom": 142,
+        "left": 20
+      },
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "13px"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "label": "Ещё",
+      "ariaLabel": "Ещё",
+      "title": null,
+      "rect": {
+        "x": 140.5,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 259,
+        "bottom": 284,
+        "left": 140.5
+      },
+      "scrollWidth": 119,
+      "clientWidth": 119,
+      "truncated": false,
+      "display": "flex",
+      "fontSize": "14px"
+    }
+  ],
+  "containerChain": [
+    {
+      "tag": "BUTTON",
+      "cls": "zxx42G_panelRow",
+      "display": "flex",
+      "flexWrap": "nowrap",
+      "flexDirection": "row",
+      "gap": "8px",
+      "rect": {
+        "x": 20,
+        "y": 215,
+        "width": 240,
+        "height": 32,
+        "top": 215,
+        "right": 260,
+        "bottom": 247,
+        "left": 20
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "display": "flex",
+      "flexWrap": "nowrap",
+      "flexDirection": "row",
+      "gap": "normal",
+      "rect": {
+        "x": 20,
+        "y": 215,
+        "width": 240,
+        "height": 32,
+        "top": 215,
+        "right": 260,
+        "bottom": 247,
+        "left": 20
+      }
+    },
+    {
+      "tag": "NAV",
+      "cls": "zxx42G_panelList",
+      "display": "flex",
+      "flexWrap": "wrap",
+      "flexDirection": "row",
+      "gap": "0px",
+      "rect": {
+        "x": 8,
+        "y": 108,
+        "width": 264,
+        "height": 188,
+        "top": 108,
+        "right": 272,
+        "bottom": 296,
+        "left": 8
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "zxx42G_scrollArea",
+      "display": "grid",
+      "flexWrap": "nowrap",
+      "flexDirection": "row",
+      "gap": "normal",
+      "rect": {
+        "x": 4,
+        "y": 100,
+        "width": 274,
+        "height": 695.8125,
+        "top": 100,
+        "right": 278,
+        "bottom": 795.8125,
+        "left": 4
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "zxx42G_scrollRegion",
+      "display": "flex",
+      "flexWrap": "nowrap",
+      "flexDirection": "column",
+      "gap": "normal",
+      "rect": {
+        "x": 8,
+        "y": 100,
+        "width": 264,
+        "height": 695.8125,
+        "top": 100,
+        "right": 272,
+        "bottom": 795.8125,
+        "left": 8
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "zxx42G_root zxx42G_quietBars",
+      "display": "flex",
+      "flexWrap": "nowrap",
+      "flexDirection": "column",
+      "gap": "normal",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 900,
+        "top": 0,
+        "right": 280,
+        "bottom": 900,
+        "left": 0
+      }
+    }
+  ],
+  "navHtml": "<div class=\"zxx42G_panelEntry zxx42G_panelEntryWide\"><button type=\"button\" class=\"zxx42G_panelRow\" aria-label=\"Плагины\" aria-describedby=\"_r_2_\"><span class=\"zxx42G_panelGlyph\" aria-hidden=\"true\"><span data-plugin=\"@deepseek-ai/dsh-client-ui-sidebar\" data-slot-factory=\"sidebar.panel.icon\" style=\"display: contents;\"><div data-slot=\"sidebar.panellist\" style=\"display: contents;\"><div data-plugin=\"dshmarket\" data-slot-item=\"\" style=\"display: contents;\"><span data-dsh-market-plugins-indicator=\"\" style=\"position: relative; display: inline-flex; line-height: 0;\"><svg width=\"16\" height=\"16\" data-icon=\"dsw-icon-plugin-pinwheel-outline-regular\" aria-hidden=\"true\"><use href=\"#dsw-icon-plugin-pinwheel-outline-regular\"></use></svg></span></div></div></span></span><span class=\"zxx42G_panelTitle zxx42G_wide\">Плагины</span><span id=\"_r_2_\" class=\"zxx42G_panelTrailing\"><span data-plugin=\"@deepseek-ai/dsh-client-ui-sidebar\" data-slot-factory=\"sidebar.panel.trailing\" style=\"display: contents;\"><span data-plugin=\"@deepseek-ai/dsh-client-ui-sidebar\" data-slot=\"sidebar.panellist.trailing\" style=\"display: contents;\"></span></span></span></button></div>",
+  "newSessionRect": {
+    "x": 24,
+    "y": 46,
+    "width": 232,
+    "height": 34,
+    "top": 46,
+    "right": 256,
+    "bottom": 80,
+    "left": 24
+  },
+  "sessionsHeadRect": {
+    "x": 20,
+    "y": 313,
+    "width": 52.15625,
+    "height": 14,
+    "top": 313,
+    "right": 72.15625,
+    "bottom": 327,
+    "left": 20
+  },
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  }
+}

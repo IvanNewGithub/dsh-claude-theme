@@ -898,65 +898,74 @@ window.__ModuleLoader__.load({
       SC + " [class*=\"brandName\"]{font-size:16px;font-weight:600;letter-spacing:.02em}",
       SC + " button[class*=\"newSession\"]{height:34px;margin:0 12px 10px;border-radius:8px;font-size:13px;font-weight:500}",
 
-      /* Zone B — Claude Warm × Nothing OS navigation block.
-         Text sections form one vertical modular list: a single full-width
-         row per section (32px, 3px rhythm, 15px icon, complete label, never
-         truncated). The active row gets a soft stone surface, a 1px hairline
-         and a 6px coral dot on the right. Icon-only utilities (Plugin Market,
-         «Ещё») share one segmented hairline capsule below the list, so no
-         orphan tile is ever left on a row of its own. Guarded by
-         :not(:has([class*="collapsed"])) so the collapsed rail keeps the
-         base icon stack untouched. */
-      SB + " nav[class*=\"panelList\"]{display:flex;flex-direction:row;flex-wrap:wrap;gap:0;padding:2px 12px 10px;margin-bottom:2px;border-bottom:1px solid rgba(25,25,24,.08)}",
+      /* Zone B — Claude Warm × Nothing OS navigation module (k6735).
+         One hairline container (radius 12, 1px border) snapped to the
+         «Новая сессия» axes holds the 4 text sections and the 2-cell
+         footer dock. Rows are dense 32px with a 2px rhythm; the active
+         row gets a stone surface, a 1px inner contour and a 6px coral
+         Nothing dot. The dock cells are split by internal hairlines and
+         each centers icon + micro label. Collapsed rail untouched. */
+      SB + " nav[class*=\"panelList\"]{display:flex;flex-direction:row;flex-wrap:wrap;gap:2px;padding:4px;margin:0 16px 2px;border:1px solid rgba(25,25,24,.14);border-radius:12px;overflow:hidden;background:#F1EDE3;box-sizing:border-box}",
       SB + " nav[class*=\"panelList\"]>*{min-width:0}",
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]," + SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{position:relative;min-width:0;border-inline:0}",
       /* deterministic reading order: text sections first, icon dock last */
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Board\"])," +
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Доска\"]),"+
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Board\"]),"+
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Канбан\"]){order:1}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Суперагент\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super Agent\"])," +
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Суперагент\"]),"+
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super Agent\"]),"+
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Super agent\"]){order:2}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Автоматизация\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automations\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"])," +
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Задачи автоматизации\"]),"+
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Автоматизация\"]),"+
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automations\"]),"+
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation tasks\"]),"+
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Automation\"]){order:3}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Плагины\"])," +
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Плагины\"]),"+
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugins\"]){order:4}",
       SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]){order:5}",
       SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{order:6}",
-      /* text rows: full width, icon + complete label */
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]{display:flex;flex:0 0 100%;margin-bottom:3px}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]{width:100%;min-width:0;min-height:32px;height:32px;padding:0 10px;border-inline:0;border-radius:8px;font-size:13px;font-weight:500;color:#3C3A35;background:transparent;gap:8px;justify-content:flex-start;overflow:hidden;box-sizing:border-box}",
-      SB + " nav[class*=\"panelList\"] [class*=\"panelGlyph\"]{flex:none;display:inline-flex;align-items:center;justify-content:center;color:#57544D}",
+      /* text rows: full width, 15px icon + complete label, 9px gap */
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]{display:flex;flex:0 0 100%;margin:0}",
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]{width:100%;min-width:0;height:32px;min-height:32px;padding:0 10px;border-inline:0;border-radius:8px;font-size:13px;font-weight:500;color:#3C3A35;background:transparent;gap:9px;justify-content:flex-start;overflow:hidden;box-sizing:border-box}",
+      SB + " nav[class*=\"panelList\"] [class*=\"panelGlyph\"]{flex:none;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:#57544D}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelRow\"] svg{width:15px;height:15px;flex:none}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelTitle\"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}",
-      "@media (hover:hover){" + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]:hover{background:rgba(25,25,24,.05);color:#191918}}",
-      /* active state: stone surface + hairline + coral dot on the right */
+      "@media (hover:hover){" + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]:hover{background:rgba(217,119,87,.07);color:#191918}}",
+      /* active state: stone surface + 1px inner contour + coral dot right */
       SB + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"]{background:transparent}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelRow\"]{background:#EAE6DB;color:#191918;box-shadow:inset 0 0 0 1px rgba(25,25,24,.07);padding-right:24px}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelTitle\"]{font-weight:600}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"]::after{content:\"\";position:absolute;right:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#D97757}",
-      /* icon-only utilities: one segmented hairline capsule, equal cells */
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"])," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{flex:1 1 0;height:28px;margin:7px 0 0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid rgba(25,25,24,.12);background:transparent}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]){border-radius:8px 0 0 8px;border-right:0}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{border-radius:0 8px 8px 0}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelRow\"]," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]{width:100%;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:#57544D;justify-content:center;gap:0}",
-      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelTitle\"]," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelTitle\"]{display:none}",
-      "@media (hover:hover){" + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]):hover," +
-      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]:hover{background:rgba(25,25,24,.05)}}",
-      /* pins overlay chip labels on hover — the «Ещё» menu still offers unpin */
+      /* footer dock: two equal cells, internal hairline top + center divider */
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]),"+ SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{flex:1 1 0;height:34px;margin:2px 0 0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:0;border-top:1px solid rgba(25,25,24,.10);background:transparent}",
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]){border-right:1px solid rgba(25,25,24,.10)}",
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelRow\"],"+ SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]{width:100%;height:100%;min-height:0;padding:0 8px;border:0;border-radius:0;background:transparent;color:#57544D;display:flex;align-items:center;justify-content:center;gap:6px}",
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelTitle\"],"+ SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelTitle\"]{display:none}",
+      /* kill the upstream auto-margin trailing slot that pinned the left icon */
+      SB + " nav[class*=\"panelList\"] [class*=\"panelTrailing\"]{display:none}",
       SB + " nav[class*=\"panelList\"] [class*=\"panelUnpin\"]{display:none}",
-      /* The sidebar canvas stays the plugin's warm cream in both palettes
-         (the SC !important rule above owns the surface; the skin's dark
-         tokens never reach it — see Scout Report). The nav block therefore
-         keeps theme-neutral stone-on-cream colors; only the hairline below
-         the block follows the dark accent rhythm. */
-      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]{border-bottom-color:rgba(25,25,24,.1)}",
+      /* micro labels: the more cell repeats its real aria-label («Ещё»);
+         the market cell uses the spec's short «МАРКЕТ» (the full Latin
+         "Plugin Market" does not fit the 10px micro-label budget) */
+      SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelRow\"]::after{content:\"МАРКЕТ\";font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#8E8B82;white-space:nowrap;flex:none}",
+      SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]::after{content:attr(aria-label);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#8E8B82;white-space:nowrap;flex:none}",
+      "@media (hover:hover){" + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]):hover [class*=\"panelRow\"]::after," + SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]:hover [class*=\"panelRow\"]::after{color:#3C3A35}}",
+      "@media (hover:hover){" + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]):hover," + SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]:hover{background:rgba(217,119,87,.07)}}",
+      /* dark theme: graphite module on the warm canvas */
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]{background:#201E1B;border-color:rgba(250,249,245,.14)}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]{color:#D8D4CC}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"] [class*=\"panelGlyph\"]{color:#A8A49C}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"] [class*=\"panelRow\"]:hover{background:rgba(250,249,245,.06);color:#F5F2EA}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"] [class*=\"panelEntryActive\"] [class*=\"panelRow\"]{background:#2A2724;color:#F5F2EA;box-shadow:inset 0 0 0 1px rgba(250,249,245,.10)}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]),"+ SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]{border-top-color:rgba(250,249,245,.12)}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]){border-right-color:rgba(250,249,245,.12)}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelRow\"],"+ SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]{color:#A8A49C}",
+      "body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]) [class*=\"panelRow\"]::after," + SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"] [class*=\"panelRow\"]::after{color:#8E8B82}",
+      "@media (hover:hover){body[data-ds-dark-theme] " + SB + " nav[class*=\"panelList\"]>[class*=\"panelEntry\"]:has([aria-label=\"Plugin Market\"]):hover [class*=\"panelRow\"]::after," + SB + " nav[class*=\"panelList\"]>[class*=\"moreAnchor\"]:hover [class*=\"panelRow\"]::after{color:#D8D4CC}}",
+      /* close the vertical «дыра»: button margin + wrapper margins above Zone B */
+      SB + " button[class*=\"newSession\"]{margin:0 12px 0}",
+      SB + " [class*=\"newSessionRow\"]{margin-bottom:0}",
+      SB + " [class*=\"scrollRegion\"]{margin-top:0}",
       /* Zone C — the feed itself (component classes, global prefix) */
       ".sbf-root{position:relative;flex:none;max-height:100cqh;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;color:#191918}",
       ".sbf-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:4px;height:32px;padding:4px 12px 0;position:relative}",

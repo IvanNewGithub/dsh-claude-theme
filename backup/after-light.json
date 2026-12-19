@@ -1,200 +1,354 @@
 {
-  "errors": [],
-  "items": [
-    {
-      "label": "Плагины",
-      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
-      "rect": {
-        "x": 20,
-        "y": 215,
-        "width": 240,
-        "height": 32,
-        "top": 215,
-        "right": 260,
-        "bottom": 247,
-        "left": 20
+  "measure": {
+    "errors": [],
+    "items": [
+      {
+        "label": "Плагины",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 29,
+          "y": 195,
+          "width": 222,
+          "height": 32,
+          "top": 195,
+          "right": 251,
+          "bottom": 227,
+          "left": 29
+        },
+        "rowRect": {
+          "x": 29,
+          "y": 195,
+          "width": 222,
+          "height": 32,
+          "top": 195,
+          "right": 251,
+          "bottom": 227,
+          "left": 29
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 57,
+        "titleClient": 57,
+        "iconVisible": true,
+        "active": false
       },
-      "rowRect": {
-        "x": 20,
-        "y": 215,
-        "width": 240,
-        "height": 32,
-        "top": 215,
-        "right": 260,
-        "bottom": 247,
-        "left": 20
+      {
+        "label": "Plugin Market",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 29,
+          "y": 231,
+          "width": 110.5,
+          "height": 34,
+          "top": 231,
+          "right": 139.5,
+          "bottom": 265,
+          "left": 29
+        },
+        "rowRect": {
+          "x": 29,
+          "y": 232,
+          "width": 109.5,
+          "height": 33,
+          "top": 232,
+          "right": 138.5,
+          "bottom": 265,
+          "left": 29
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": 0,
+        "titleClient": 0,
+        "iconVisible": true,
+        "active": false
       },
-      "titleVisible": true,
-      "titleTruncated": false,
-      "titleScroll": 57,
-      "titleClient": 57,
-      "iconVisible": true,
-      "active": false
+      {
+        "label": "Суперагент",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 29,
+          "y": 127,
+          "width": 222,
+          "height": 32,
+          "top": 127,
+          "right": 251,
+          "bottom": 159,
+          "left": 29
+        },
+        "rowRect": {
+          "x": 29,
+          "y": 127,
+          "width": 222,
+          "height": 32,
+          "top": 127,
+          "right": 251,
+          "bottom": 159,
+          "left": 29
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 76,
+        "titleClient": 76,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Задачи автоматизации",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 29,
+          "y": 161,
+          "width": 222,
+          "height": 32,
+          "top": 161,
+          "right": 251,
+          "bottom": 193,
+          "left": 29
+        },
+        "rowRect": {
+          "x": 29,
+          "y": 161,
+          "width": 222,
+          "height": 32,
+          "top": 161,
+          "right": 251,
+          "bottom": 193,
+          "left": 29
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 148,
+        "titleClient": 148,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Доска",
+        "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+        "rect": {
+          "x": 29,
+          "y": 93,
+          "width": 222,
+          "height": 32,
+          "top": 93,
+          "right": 251,
+          "bottom": 125,
+          "left": 29
+        },
+        "rowRect": {
+          "x": 29,
+          "y": 93,
+          "width": 222,
+          "height": 32,
+          "top": 93,
+          "right": 251,
+          "bottom": 125,
+          "left": 29
+        },
+        "titleVisible": true,
+        "titleTruncated": false,
+        "titleScroll": 40,
+        "titleClient": 40,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "Ещё",
+        "cls": "EayMpa_root zxx42G_moreAnchor",
+        "rect": {
+          "x": 141.5,
+          "y": 231,
+          "width": 109.5,
+          "height": 34,
+          "top": 231,
+          "right": 251,
+          "bottom": 265,
+          "left": 141.5
+        },
+        "rowRect": {
+          "x": 141.5,
+          "y": 232,
+          "width": 109.5,
+          "height": 33,
+          "top": 232,
+          "right": 251,
+          "bottom": 265,
+          "left": 141.5
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": 0,
+        "titleClient": 0,
+        "iconVisible": true,
+        "active": false
+      }
+    ],
+    "overlaps": [],
+    "truncations": [],
+    "hitFailures": [],
+    "listRect": {
+      "x": 24,
+      "y": 88,
+      "width": 232,
+      "height": 182,
+      "top": 88,
+      "right": 256,
+      "bottom": 270,
+      "left": 24
     },
-    {
-      "label": "Plugin Market",
-      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
-      "rect": {
-        "x": 20,
-        "y": 257,
-        "width": 119.5,
-        "height": 28,
-        "top": 257,
-        "right": 139.5,
-        "bottom": 285,
-        "left": 20
-      },
-      "rowRect": {
-        "x": 21,
-        "y": 258,
-        "width": 118.5,
-        "height": 26,
-        "top": 258,
-        "right": 139.5,
-        "bottom": 284,
-        "left": 21
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": 0,
-      "titleClient": 0,
-      "iconVisible": true,
-      "active": false
-    },
-    {
-      "label": "Суперагент",
-      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
-      "rect": {
-        "x": 20,
-        "y": 145,
-        "width": 240,
-        "height": 32,
-        "top": 145,
-        "right": 260,
-        "bottom": 177,
-        "left": 20
-      },
-      "rowRect": {
-        "x": 20,
-        "y": 145,
-        "width": 240,
-        "height": 32,
-        "top": 145,
-        "right": 260,
-        "bottom": 177,
-        "left": 20
-      },
-      "titleVisible": true,
-      "titleTruncated": false,
-      "titleScroll": 76,
-      "titleClient": 76,
-      "iconVisible": true,
-      "active": false
-    },
-    {
-      "label": "Задачи автоматизации",
-      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
-      "rect": {
-        "x": 20,
-        "y": 180,
-        "width": 240,
-        "height": 32,
-        "top": 180,
-        "right": 260,
-        "bottom": 212,
-        "left": 20
-      },
-      "rowRect": {
-        "x": 20,
-        "y": 180,
-        "width": 240,
-        "height": 32,
-        "top": 180,
-        "right": 260,
-        "bottom": 212,
-        "left": 20
-      },
-      "titleVisible": true,
-      "titleTruncated": false,
-      "titleScroll": 148,
-      "titleClient": 148,
-      "iconVisible": true,
-      "active": false
-    },
-    {
-      "label": "Доска",
-      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
-      "rect": {
-        "x": 20,
-        "y": 110,
-        "width": 240,
-        "height": 32,
-        "top": 110,
-        "right": 260,
-        "bottom": 142,
-        "left": 20
-      },
-      "rowRect": {
-        "x": 20,
-        "y": 110,
-        "width": 240,
-        "height": 32,
-        "top": 110,
-        "right": 260,
-        "bottom": 142,
-        "left": 20
-      },
-      "titleVisible": true,
-      "titleTruncated": false,
-      "titleScroll": 40,
-      "titleClient": 40,
-      "iconVisible": true,
-      "active": false
-    },
-    {
-      "label": "Ещё",
-      "cls": "EayMpa_root zxx42G_moreAnchor",
-      "rect": {
-        "x": 139.5,
-        "y": 257,
-        "width": 120.5,
-        "height": 28,
-        "top": 257,
-        "right": 260,
-        "bottom": 285,
-        "left": 139.5
-      },
-      "rowRect": {
-        "x": 140.5,
-        "y": 258,
-        "width": 118.5,
-        "height": 26,
-        "top": 258,
-        "right": 259,
-        "bottom": 284,
-        "left": 140.5
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": 0,
-      "titleClient": 0,
-      "iconVisible": true,
-      "active": false
-    }
-  ],
-  "overlaps": [],
-  "truncations": [],
-  "hitFailures": [],
-  "listRect": {
-    "x": 8,
-    "y": 108,
-    "width": 264,
-    "height": 188,
-    "top": 108,
-    "right": 272,
-    "bottom": 296,
-    "left": 8
+    "dark": false,
+    "collapsed": false
   },
-  "dark": false,
-  "collapsed": false
+  "geom": {
+    "errors": [],
+    "newSession": {
+      "x": 24,
+      "y": 46,
+      "width": 232,
+      "height": 34,
+      "top": 46,
+      "right": 256,
+      "bottom": 80,
+      "left": 24
+    },
+    "nav": {
+      "x": 24,
+      "y": 88,
+      "width": 232,
+      "height": 182,
+      "top": 88,
+      "right": 256,
+      "bottom": 270,
+      "left": 24
+    },
+    "axisDeltaLeft": 0,
+    "axisDeltaRight": 0,
+    "topGap": 8,
+    "newSessionBorder": "1px solid rgba(20, 20, 19, 0.14)",
+    "newSessionRadius": "8px",
+    "parentChain": [
+      {
+        "cls": "zxx42G_scrollArea",
+        "padding": "0px",
+        "margin": "0px -6px 0px -4px",
+        "top": 80
+      },
+      {
+        "cls": "zxx42G_scrollRegion",
+        "padding": "0px",
+        "margin": "0px",
+        "top": 80
+      },
+      {
+        "cls": "zxx42G_root zxx42G_quietBars",
+        "padding": "6px 8px",
+        "margin": "0px",
+        "top": 0
+      },
+      {
+        "cls": "",
+        "padding": "0px",
+        "margin": "0px",
+        "top": 0
+      }
+    ],
+    "navStyle": {
+      "margin": "0px 16px 2px",
+      "padding": "4px",
+      "border": "1px solid rgba(25, 25, 24, 0.14)",
+      "radius": "12px",
+      "background": "rgb(241, 237, 227)",
+      "overflow": "hidden"
+    },
+    "pm": {
+      "name": "plugin-market",
+      "cell": {
+        "x": 29,
+        "y": 231,
+        "width": 110.5,
+        "height": 34,
+        "top": 231,
+        "right": 139.5,
+        "bottom": 265,
+        "left": 29
+      },
+      "row": {
+        "x": 29,
+        "y": 232,
+        "width": 109.5,
+        "height": 33,
+        "top": 232,
+        "right": 138.5,
+        "bottom": 265,
+        "left": 29
+      },
+      "cellCx": 84.3,
+      "contentCx": 83.8,
+      "centerDelta": -0.5,
+      "justify": "center",
+      "padding": "0px 8px",
+      "gap": "6px",
+      "trailingMarginLeft": "auto",
+      "trailingDisplay": "none",
+      "label": {
+        "visible": true,
+        "width": 46.3,
+        "text": "\"МАРКЕТ\"",
+        "fontSize": "10px",
+        "letterSpacing": "0.6px",
+        "textTransform": "uppercase",
+        "overflows": false
+      },
+      "cellHeight": 34
+    },
+    "more": {
+      "name": "more",
+      "cell": {
+        "x": 141.5,
+        "y": 231,
+        "width": 109.5,
+        "height": 34,
+        "top": 231,
+        "right": 251,
+        "bottom": 265,
+        "left": 141.5
+      },
+      "row": {
+        "x": 141.5,
+        "y": 232,
+        "width": 109.5,
+        "height": 33,
+        "top": 232,
+        "right": 251,
+        "bottom": 265,
+        "left": 141.5
+      },
+      "cellCx": 196.3,
+      "contentCx": 196.3,
+      "centerDelta": 0,
+      "justify": "center",
+      "padding": "0px 8px",
+      "gap": "6px",
+      "trailingMarginLeft": null,
+      "trailingDisplay": null,
+      "label": {
+        "visible": true,
+        "width": 24.6,
+        "text": "\"Ещё\"",
+        "fontSize": "10px",
+        "letterSpacing": "0.6px",
+        "textTransform": "uppercase",
+        "overflows": false
+      },
+      "cellHeight": 34
+    },
+    "pmBorder": {
+      "top": "1px",
+      "left": "0px"
+    },
+    "moreBorder": {
+      "top": "1px",
+      "left": "0px"
+    }
+  }
 }

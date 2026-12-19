@@ -1,9 +1,37 @@
-== sidebar-nav verification 2026-12-19T20:12:53Z ==
---- after-light
-ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: []
---- after-dark --dark
-ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: []
---- after-rail --rail
-ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: True | active: []
---- after-active --activate Доска
-ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: [('Доска', True, {'w': '6px', 'h': '6px', 'bg': 'rgb(217, 119, 87)', 'radius': '50%'})]
+== sidebar-nav verification k6735 2026-12-19T21:08:16Z ==
+
+--- before (base 8a0308e, k6708) ---
+=== --tag before-light ===
+{"tag": "before-light", "ok": false, "geomFails": ["axis-left", "axis-right", "top-gap", "pm-height", "more-height"], "topGap": 28, "axisDeltaLeft": -16, "axisDeltaRight": 16, "newSessionBorder": "1px solid rgba(20, 20, 19, 0.14)", "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": []}
+=== --tag before-dark --dark ===
+{"tag": "before-dark", "ok": false, "geomFails": ["axis-left", "axis-right", "top-gap", "pm-height", "more-height"], "topGap": 28, "axisDeltaLeft": -16, "axisDeltaRight": 16, "newSessionBorder": "1px solid rgba(250, 249, 245, 0.17)", "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": []}
+=== --tag before-active --activate Доска ===
+{"tag": "before-active", "ok": false, "geomFails": ["axis-left", "axis-right", "top-gap", "pm-height", "more-height"], "topGap": 28, "axisDeltaLeft": -16, "axisDeltaRight": 16, "newSessionBorder": "1px solid rgba(20, 20, 19, 0.14)", "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": []}
+=== --tag before-rail --rail ===
+{"tag": "before-rail", "ok": false, "geomFails": [], "topGap": null, "axisDeltaLeft": null, "axisDeltaRight": null, "newSessionBorder": null, "collapsed": true, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": []}
+
+--- after (k6735 module spec) ---
+=== --tag after-light ===
+{"tag": "after-light", "ok": true, "geomFails": [], "topGap": 8, "axisDeltaLeft": 0, "axisDeltaRight": 0, "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": [], "errors": [], "geomErrors": []}
+  pm-center -0.5 more-center 0 pm-label "МАРКЕТ" 46.3 more-label "Ещё" 24.6
+=== --tag after-dark --dark ===
+{"tag": "after-dark", "ok": true, "geomFails": [], "topGap": 8, "axisDeltaLeft": 0, "axisDeltaRight": 0, "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": [], "errors": [], "geomErrors": []}
+  pm-center -0.5 more-center 0 pm-label "МАРКЕТ" 46.3 more-label "Ещё" 24.6
+=== --tag after-active --activate Доска ===
+{"tag": "after-active", "ok": true, "geomFails": [], "topGap": 8, "axisDeltaLeft": 0, "axisDeltaRight": 0, "collapsed": false, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": [], "errors": [], "geomErrors": []}
+  pm-center -0.5 more-center 0 pm-label "МАРКЕТ" 46.3 more-label "Ещё" 24.6
+=== --tag after-rail --rail ===
+{"tag": "after-rail", "ok": false, "geomFails": [], "topGap": null, "axisDeltaLeft": null, "axisDeltaRight": null, "collapsed": true, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": [], "errors": [], "geomErrors": ["no newSession"]}
+  pm-center None more-center None pm-label None None more-label None None
+--- rail re-run ---
+{"tag": "after-rail", "ok": true, "geomFails": [], "collapsed": true, "itemCount": 6, "truncations": [], "overlaps": [], "hitFailures": [], "errors": [], "geomErrors": ["no newSession"] (expected in rail; measure checks apply)
+
+--- shasum -a 256 sync proof ---
+6b5e260d2a8879290ba077e3a7db36490dc6681ddd99940caf2fe0597f115c67  plugins/sidebar-feed/lib/client.js
+6b5e260d2a8879290ba077e3a7db36490dc6681ddd99940caf2fe0597f115c67  /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/plugins/sidebar-feed/lib/client.js
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94  claude/skin.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94  /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/skin.css
+907b71b44586af7ccb3cdd9c9c6e6e32709a807835808210bde5a75db8ebda94  /Users/ivannazarov/.dsh/skins/claude/skin.css
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba  claude/patches.css
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba  /Users/ivannazarov/Projects/dsh-030/plugins/claude-theme/claude/patches.css
+7a3e1c8995a8a4c8609098d3e95224a3028f9c05bd009ebf787c93eab44920ba  /Users/ivannazarov/.dsh/skins/claude/patches.css

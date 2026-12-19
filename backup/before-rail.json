@@ -1,194 +1,207 @@
 {
-  "errors": [],
-  "items": [
-    {
-      "label": "",
-      "cls": "zxx42G_panelEntry",
-      "rect": {
-        "x": 10,
-        "y": 114,
-        "width": 35,
-        "height": 36,
-        "top": 114,
-        "right": 45,
-        "bottom": 150,
-        "left": 10
+  "measure": {
+    "errors": [],
+    "items": [
+      {
+        "label": "",
+        "cls": "zxx42G_panelEntry",
+        "rect": {
+          "x": 10,
+          "y": 114,
+          "width": 35,
+          "height": 36,
+          "top": 114,
+          "right": 45,
+          "bottom": 150,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 114,
+          "width": 35,
+          "height": 36,
+          "top": 114,
+          "right": 45,
+          "bottom": 150,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
       },
-      "rowRect": {
-        "x": 10,
-        "y": 114,
-        "width": 35,
-        "height": 36,
-        "top": 114,
-        "right": 45,
-        "bottom": 150,
-        "left": 10
+      {
+        "label": "",
+        "cls": "zxx42G_panelEntry",
+        "rect": {
+          "x": 10,
+          "y": 162,
+          "width": 35,
+          "height": 36,
+          "top": 162,
+          "right": 45,
+          "bottom": 198,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 162,
+          "width": 35,
+          "height": 36,
+          "top": 162,
+          "right": 45,
+          "bottom": 198,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
       },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
+      {
+        "label": "",
+        "cls": "zxx42G_panelEntry",
+        "rect": {
+          "x": 10,
+          "y": 210,
+          "width": 35,
+          "height": 36,
+          "top": 210,
+          "right": 45,
+          "bottom": 246,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 210,
+          "width": 35,
+          "height": 36,
+          "top": 210,
+          "right": 45,
+          "bottom": 246,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "",
+        "cls": "zxx42G_panelEntry",
+        "rect": {
+          "x": 10,
+          "y": 258,
+          "width": 35,
+          "height": 36,
+          "top": 258,
+          "right": 45,
+          "bottom": 294,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 258,
+          "width": 35,
+          "height": 36,
+          "top": 258,
+          "right": 45,
+          "bottom": 294,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "",
+        "cls": "zxx42G_panelEntry",
+        "rect": {
+          "x": 10,
+          "y": 306,
+          "width": 35,
+          "height": 36,
+          "top": 306,
+          "right": 45,
+          "bottom": 342,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 306,
+          "width": 35,
+          "height": 36,
+          "top": 306,
+          "right": 45,
+          "bottom": 342,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
+      },
+      {
+        "label": "",
+        "cls": "EayMpa_root zxx42G_moreAnchor",
+        "rect": {
+          "x": 10,
+          "y": 354,
+          "width": 35,
+          "height": 36,
+          "top": 354,
+          "right": 45,
+          "bottom": 390,
+          "left": 10
+        },
+        "rowRect": {
+          "x": 10,
+          "y": 354,
+          "width": 36,
+          "height": 36,
+          "top": 354,
+          "right": 46,
+          "bottom": 390,
+          "left": 10
+        },
+        "titleVisible": false,
+        "titleTruncated": false,
+        "titleScroll": null,
+        "titleClient": null,
+        "iconVisible": true,
+        "active": false
+      }
+    ],
+    "overlaps": [],
+    "truncations": [],
+    "hitFailures": [],
+    "listRect": {
+      "x": 10,
+      "y": 114,
+      "width": 35,
+      "height": 276,
+      "top": 114,
+      "right": 45,
+      "bottom": 390,
+      "left": 10
     },
-    {
-      "label": "",
-      "cls": "zxx42G_panelEntry",
-      "rect": {
-        "x": 10,
-        "y": 162,
-        "width": 35,
-        "height": 36,
-        "top": 162,
-        "right": 45,
-        "bottom": 198,
-        "left": 10
-      },
-      "rowRect": {
-        "x": 10,
-        "y": 162,
-        "width": 35,
-        "height": 36,
-        "top": 162,
-        "right": 45,
-        "bottom": 198,
-        "left": 10
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
-    },
-    {
-      "label": "",
-      "cls": "zxx42G_panelEntry",
-      "rect": {
-        "x": 10,
-        "y": 210,
-        "width": 35,
-        "height": 36,
-        "top": 210,
-        "right": 45,
-        "bottom": 246,
-        "left": 10
-      },
-      "rowRect": {
-        "x": 10,
-        "y": 210,
-        "width": 35,
-        "height": 36,
-        "top": 210,
-        "right": 45,
-        "bottom": 246,
-        "left": 10
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
-    },
-    {
-      "label": "",
-      "cls": "zxx42G_panelEntry",
-      "rect": {
-        "x": 10,
-        "y": 258,
-        "width": 35,
-        "height": 36,
-        "top": 258,
-        "right": 45,
-        "bottom": 294,
-        "left": 10
-      },
-      "rowRect": {
-        "x": 10,
-        "y": 258,
-        "width": 35,
-        "height": 36,
-        "top": 258,
-        "right": 45,
-        "bottom": 294,
-        "left": 10
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
-    },
-    {
-      "label": "",
-      "cls": "zxx42G_panelEntry",
-      "rect": {
-        "x": 10,
-        "y": 306,
-        "width": 35,
-        "height": 36,
-        "top": 306,
-        "right": 45,
-        "bottom": 342,
-        "left": 10
-      },
-      "rowRect": {
-        "x": 10,
-        "y": 306,
-        "width": 35,
-        "height": 36,
-        "top": 306,
-        "right": 45,
-        "bottom": 342,
-        "left": 10
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
-    },
-    {
-      "label": "",
-      "cls": "EayMpa_root zxx42G_moreAnchor",
-      "rect": {
-        "x": 10,
-        "y": 354,
-        "width": 35,
-        "height": 36,
-        "top": 354,
-        "right": 45,
-        "bottom": 390,
-        "left": 10
-      },
-      "rowRect": {
-        "x": 10,
-        "y": 354,
-        "width": 36,
-        "height": 36,
-        "top": 354,
-        "right": 46,
-        "bottom": 390,
-        "left": 10
-      },
-      "titleVisible": false,
-      "titleTruncated": false,
-      "titleScroll": null,
-      "titleClient": null,
-      "iconVisible": true
-    }
-  ],
-  "overlaps": [],
-  "truncations": [],
-  "hitFailures": [],
-  "listRect": {
-    "x": 10,
-    "y": 114,
-    "width": 35,
-    "height": 276,
-    "top": 114,
-    "right": 45,
-    "bottom": 390,
-    "left": 10
+    "dark": false,
+    "collapsed": true
   },
-  "dark": false,
-  "collapsed": true
+  "geom": {
+    "errors": [
+      "no newSession"
+    ]
+  }
 }
