@@ -1,0 +1,9 @@
+== sidebar-nav verification 2026-12-19T20:12:53Z ==
+--- after-light
+ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: []
+--- after-dark --dark
+ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: []
+--- after-rail --rail
+ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: True | active: []
+--- after-active --activate Доска
+ok: True | trunc: [] | overlaps: [] | hitFail: [] | collapsed: False | active: [('Доска', True, {'w': '6px', 'h': '6px', 'bg': 'rgb(217, 119, 87)', 'radius': '50%'})]

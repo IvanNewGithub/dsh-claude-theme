@@ -1,0 +1,206 @@
+{
+  "errors": [],
+  "items": [
+    {
+      "label": "Плагины",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 215,
+        "width": 240,
+        "height": 32,
+        "top": 215,
+        "right": 260,
+        "bottom": 247,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 215,
+        "width": 240,
+        "height": 32,
+        "top": 215,
+        "right": 260,
+        "bottom": 247,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": false,
+      "titleScroll": 57,
+      "titleClient": 57,
+      "iconVisible": true,
+      "active": false
+    },
+    {
+      "label": "Plugin Market",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 257,
+        "width": 119.5,
+        "height": 28,
+        "top": 257,
+        "right": 139.5,
+        "bottom": 285,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 21,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 139.5,
+        "bottom": 284,
+        "left": 21
+      },
+      "titleVisible": false,
+      "titleTruncated": false,
+      "titleScroll": 0,
+      "titleClient": 0,
+      "iconVisible": true,
+      "active": false
+    },
+    {
+      "label": "Суперагент",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 145,
+        "width": 240,
+        "height": 32,
+        "top": 145,
+        "right": 260,
+        "bottom": 177,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 145,
+        "width": 240,
+        "height": 32,
+        "top": 145,
+        "right": 260,
+        "bottom": 177,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": false,
+      "titleScroll": 76,
+      "titleClient": 76,
+      "iconVisible": true,
+      "active": false
+    },
+    {
+      "label": "Задачи автоматизации",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 180,
+        "width": 240,
+        "height": 32,
+        "top": 180,
+        "right": 260,
+        "bottom": 212,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 180,
+        "width": 240,
+        "height": 32,
+        "top": 180,
+        "right": 260,
+        "bottom": 212,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": false,
+      "titleScroll": 148,
+      "titleClient": 148,
+      "iconVisible": true,
+      "active": false
+    },
+    {
+      "label": "Доска",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide zxx42G_panelEntryActive",
+      "rect": {
+        "x": 20,
+        "y": 110,
+        "width": 240,
+        "height": 32,
+        "top": 110,
+        "right": 260,
+        "bottom": 142,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 110,
+        "width": 240,
+        "height": 32,
+        "top": 110,
+        "right": 260,
+        "bottom": 142,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": false,
+      "titleScroll": 40,
+      "titleClient": 40,
+      "iconVisible": true,
+      "active": true,
+      "activeDot": {
+        "w": "6px",
+        "h": "6px",
+        "bg": "rgb(217, 119, 87)",
+        "radius": "50%"
+      }
+    },
+    {
+      "label": "Ещё",
+      "cls": "EayMpa_root zxx42G_moreAnchor",
+      "rect": {
+        "x": 139.5,
+        "y": 257,
+        "width": 120.5,
+        "height": 28,
+        "top": 257,
+        "right": 260,
+        "bottom": 285,
+        "left": 139.5
+      },
+      "rowRect": {
+        "x": 140.5,
+        "y": 258,
+        "width": 118.5,
+        "height": 26,
+        "top": 258,
+        "right": 259,
+        "bottom": 284,
+        "left": 140.5
+      },
+      "titleVisible": false,
+      "titleTruncated": false,
+      "titleScroll": 0,
+      "titleClient": 0,
+      "iconVisible": true,
+      "active": false
+    }
+  ],
+  "overlaps": [],
+  "truncations": [],
+  "hitFailures": [],
+  "listRect": {
+    "x": 8,
+    "y": 108,
+    "width": 264,
+    "height": 188,
+    "top": 108,
+    "right": 272,
+    "bottom": 296,
+    "left": 8
+  },
+  "dark": false,
+  "collapsed": false
+}

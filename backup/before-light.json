@@ -1,0 +1,199 @@
+{
+  "errors": [],
+  "items": [
+    {
+      "label": "Плагины",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 142.5,
+        "y": 147,
+        "width": 76.65625,
+        "height": 28,
+        "top": 147,
+        "right": 219.15625,
+        "bottom": 175,
+        "left": 142.5
+      },
+      "rowRect": {
+        "x": 142.5,
+        "y": 147,
+        "width": 76.65625,
+        "height": 28,
+        "top": 147,
+        "right": 219.15625,
+        "bottom": 175,
+        "left": 142.5
+      },
+      "titleVisible": true,
+      "titleTruncated": true,
+      "titleScroll": 51,
+      "titleClient": 22,
+      "iconVisible": true
+    },
+    {
+      "label": "Plugin Market",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 180,
+        "width": 35.828125,
+        "height": 28,
+        "top": 180,
+        "right": 55.828125,
+        "bottom": 208,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 180,
+        "width": 35.828125,
+        "height": 28,
+        "top": 180,
+        "right": 55.828125,
+        "bottom": 208,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": true,
+      "titleScroll": 78,
+      "titleClient": 0,
+      "iconVisible": true
+    },
+    {
+      "label": "Суперагент",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 142.5,
+        "y": 108,
+        "width": 117.484375,
+        "height": 34,
+        "top": 108,
+        "right": 259.984375,
+        "bottom": 142,
+        "left": 142.5
+      },
+      "rowRect": {
+        "x": 142.5,
+        "y": 108,
+        "width": 117.484375,
+        "height": 34,
+        "top": 108,
+        "right": 259.984375,
+        "bottom": 142,
+        "left": 142.5
+      },
+      "titleVisible": true,
+      "titleTruncated": true,
+      "titleScroll": 76,
+      "titleClient": 43,
+      "iconVisible": true
+    },
+    {
+      "label": "Задачи автоматизации",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 147,
+        "width": 117.5,
+        "height": 28,
+        "top": 147,
+        "right": 137.5,
+        "bottom": 175,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 147,
+        "width": 117.5,
+        "height": 28,
+        "top": 147,
+        "right": 137.5,
+        "bottom": 175,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": true,
+      "titleScroll": 88,
+      "titleClient": 63,
+      "iconVisible": true
+    },
+    {
+      "label": "Доска",
+      "cls": "zxx42G_panelEntry zxx42G_panelEntryWide",
+      "rect": {
+        "x": 20,
+        "y": 108,
+        "width": 117.5,
+        "height": 34,
+        "top": 108,
+        "right": 137.5,
+        "bottom": 142,
+        "left": 20
+      },
+      "rowRect": {
+        "x": 20,
+        "y": 108,
+        "width": 117.5,
+        "height": 34,
+        "top": 108,
+        "right": 137.5,
+        "bottom": 142,
+        "left": 20
+      },
+      "titleVisible": true,
+      "titleTruncated": false,
+      "titleScroll": 40,
+      "titleClient": 40,
+      "iconVisible": true
+    },
+    {
+      "label": "Ещё",
+      "cls": "EayMpa_root zxx42G_moreAnchor",
+      "rect": {
+        "x": 224.15625,
+        "y": 147,
+        "width": 35.828125,
+        "height": 28,
+        "top": 147,
+        "right": 259.984375,
+        "bottom": 175,
+        "left": 224.15625
+      },
+      "rowRect": {
+        "x": 224.15625,
+        "y": 147,
+        "width": 35.828125,
+        "height": 28,
+        "top": 147,
+        "right": 259.984375,
+        "bottom": 175,
+        "left": 224.15625
+      },
+      "titleVisible": false,
+      "titleTruncated": false,
+      "titleScroll": 0,
+      "titleClient": 0,
+      "iconVisible": true
+    }
+  ],
+  "overlaps": [],
+  "truncations": [
+    "Плагины",
+    "Plugin Market",
+    "Суперагент",
+    "Задачи автоматизации"
+  ],
+  "hitFailures": [],
+  "listRect": {
+    "x": 8,
+    "y": 108,
+    "width": 264,
+    "height": 111,
+    "top": 108,
+    "right": 272,
+    "bottom": 219,
+    "left": 8
+  },
+  "dark": false,
+  "collapsed": false
+}
